@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#06070A" />
+<meta name="description" content="FluxON — Pitch Deck 2026. A camada de organização operacional para negócios locais de serviço no Brasil." />
+<title>FluxON — Pitch Deck 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg-0:#06070A; --bg-1:#0B0D14; --bg-2:#11141C; --bg-3:#161A24;
+  --line:#1C2230; --line-soft:#141925; --line-strong:#252C3D;
+  --ink:#FFFFFF; --ink-2:#C7CCD8; --ink-3:#7A8090; --ink-4:#4A5060; --ink-5:#2E323E;
+  --blue:#3B82F6; --blue-2:#60A5FA; --blue-3:#93C5FD; --blue-deep:#1E3A8A;
+  --blue-glow:rgba(59,130,246,.35);
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --t-h0:clamp(32px,6.875vw,132px);
+  --t-h1:clamp(26px,5vw,96px);
+  --t-h2:clamp(22px,3.75vw,72px);
+  --t-h3:clamp(17px,2.3vw,44px);
+  --t-lead:clamp(14px,1.35vw,26px);
+  --t-body:clamp(13px,1.04vw,20px);
+  --t-eye:clamp(10px,.677vw,13px);
+  --t-mono-sm:clamp(9px,.573vw,11px);
+  --t-mono-md:clamp(10px,.625vw,12px);
+  --t-mono-lg:clamp(11px,.677vw,13px);
+  --s-gut:clamp(20px,5vw,96px);
+  --s-frame-y:clamp(64px,10.4vh,112px);
+  --s-chrome-y:clamp(18px,5.2vh,56px);
+  --s-xl:clamp(24px,4.17vw,80px);
+  --s-lg:clamp(20px,2.92vw,56px);
+  --s-md:clamp(14px,1.67vw,32px);
+  --s-sm:clamp(10px,.94vw,18px);
+  --s-pad-lg:clamp(20px,2.5vw,48px);
+  --s-pad-md:clamp(16px,1.67vw,32px);
+  --s-pad-sm:clamp(12px,1.25vw,24px);
+  --r-lg:clamp(10px,.94vw,18px);
+  --r-md:clamp(8px,.73vw,14px);
+  --r-sm:clamp(6px,.625vw,12px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000;color:var(--ink);font-family:var(--font-display);overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.deck{position:fixed;inset:0;background:var(--bg-0);overflow:hidden;isolation:isolate}
+.slides-wrap{position:relative;width:100%;height:100%}
+.nav-controls{position:fixed;z-index:60;display:flex;gap:10px;bottom:clamp(14px,3.2vh,28px);right:clamp(14px,3vw,32px);pointer-events:auto}
+.nav-btn{width:clamp(40px,2.9vw,52px);height:clamp(40px,2.9vw,52px);border-radius:50%;border:1px solid var(--line-strong);background:rgba(11,13,20,.85);backdrop-filter:blur(10px);color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s ease;font-family:var(--font-mono)}
+.nav-btn:hover{border-color:rgba(59,130,246,.55);color:var(--blue-2);box-shadow:0 0 24px var(--blue-glow)}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+.nav-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.counter{position:fixed;z-index:55;left:clamp(14px,3vw,32px);bottom:clamp(14px,3.2vh,28px);font-family:var(--font-mono);font-size:clamp(10px,.73vw,13px);color:var(--ink-3);letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);border-radius:100px;background:rgba(11,13,20,.7);backdrop-filter:blur(10px);pointer-events:auto}
+.counter b{color:var(--blue-2);font-weight:500}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--line-soft);z-index:55}
+.progress-bar{height:100%;background:linear-gradient(to right,var(--blue),var(--blue-2));box-shadow:0 0 12px var(--blue-glow);transition:width .45s cubic-bezier(.5,0,.2,1);width:0}
+.hint{position:fixed;z-index:55;top:clamp(14px,2.6vh,24px);right:clamp(14px,3vw,32px);font-family:var(--font-mono);font-size:clamp(9px,.625vw,11px);color:var(--ink-4);letter-spacing:.18em;text-transform:uppercase;display:flex;gap:14px;align-items:center;pointer-events:none;opacity:.7}
+.hint kbd{padding:3px 7px;border:1px solid var(--line);border-radius:4px;background:var(--bg-1);color:var(--ink-3);font-family:var(--font-mono);font-size:.95em}
+.slide{position:absolute;inset:0;width:100%;height:100%;background:var(--bg-0);color:var(--ink);overflow:hidden;font-family:var(--font-display);font-feature-settings:"ss01","ss02";-webkit-font-smoothing:antialiased;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s ease,transform .5s cubic-bezier(.5,0,.2,1),visibility 0s .5s;pointer-events:none}
+.slide.active{opacity:1;visibility:visible;transform:translateX(0);pointer-events:auto;transition:opacity .45s ease,transform .5s cubic-bezier(.5,0,.2,1),visibility 0s 0s}
+.slide.prev{transform:translateX(-40px)}
+.grid-bg::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(to right,rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.022) 1px,transparent 1px);background-size:clamp(40px,4.17vw,80px) clamp(40px,4.17vw,80px)}
+.glow-tl::after,.glow-br::after,.glow-c::after,.glow-r::after,.glow-l::after{content:"";position:absolute;pointer-events:none;z-index:0;width:clamp(400px,57vw,1100px);height:clamp(400px,57vw,1100px);border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.16) 0%,rgba(59,130,246,.04) 35%,transparent 65%);filter:blur(28px)}
+.glow-tl::after{top:-20%;left:-15%}
+.glow-br::after{bottom:-25%;right:-18%}
+.glow-c::after{top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(500px,78vw,1500px);height:clamp(500px,78vw,1500px)}
+.glow-r::after{top:50%;right:-25%;transform:translateY(-50%)}
+.glow-l::after{top:50%;left:-25%;transform:translateY(-50%)}
+.chrome{position:absolute;left:var(--s-gut);right:var(--s-gut);display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:var(--t-mono-lg);font-weight:400;color:var(--ink-3);letter-spacing:.02em;z-index:10}
+.chrome.top{top:var(--s-chrome-y)}
+.chrome.bot{bottom:var(--s-chrome-y)}
+.chrome .dot{width:clamp(5px,.31vw,6px);height:clamp(5px,.31vw,6px);border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue-glow);display:inline-block;vertical-align:middle;margin-right:10px}
+.chrome .brand{color:var(--ink-2);letter-spacing:.22em;text-transform:uppercase;font-weight:500;font-size:var(--t-mono-md)}
+.chrome .section{color:var(--ink-3);text-transform:uppercase;letter-spacing:.22em;font-size:var(--t-mono-sm)}
+.chrome .num{color:var(--ink-3)}
+.chrome .num b{color:var(--ink);font-weight:500}
+.eyebrow{font-family:var(--font-mono);font-size:var(--t-mono-lg);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase;margin:0 0 clamp(14px,1.45vw,28px);display:inline-flex;align-items:center;gap:14px;font-weight:400}
+.eyebrow::before{content:"";width:clamp(18px,1.45vw,28px);height:1px;background:var(--blue);box-shadow:0 0 8px var(--blue-glow)}
+.h0{font-size:var(--t-h0);line-height:.95;letter-spacing:-.045em;font-weight:500;margin:0}
+.h1{font-size:var(--t-h1);line-height:.98;letter-spacing:-.035em;font-weight:500;margin:0}
+.h2{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.03em;font-weight:500;margin:0}
+.h3{font-size:var(--t-h3);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:0}
+.lead{font-size:var(--t-lead);line-height:1.45;color:var(--ink-2);font-weight:300;max-width:980px}
+.body{font-size:var(--t-body);line-height:1.5;color:var(--ink-2);font-weight:300}
+.accent,.em{color:var(--blue-2)}
+.faint{color:var(--ink-3)}
+.strike{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--ink-4)}
+.frame{position:absolute;top:var(--s-frame-y);bottom:var(--s-frame-y);left:var(--s-gut);right:var(--s-gut);z-index:2}
+.tile{padding:clamp(20px,1.56vw,30px) clamp(18px,1.46vw,28px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 55%),var(--bg-1);display:flex;flex-direction:column;gap:clamp(8px,.73vw,14px)}
+.tile .k{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.16em;text-transform:uppercase}
+.tile .k::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue-glow);margin-right:10px;vertical-align:middle}
+.tile .v{font-size:clamp(15px,1.25vw,24px);line-height:1.15;letter-spacing:-.015em;font-weight:500;color:var(--ink)}
+.tile .d{font-size:clamp(11px,.73vw,14px);color:var(--ink-3);font-weight:300;line-height:1.5}
+.tile .big{font-size:clamp(28px,2.92vw,56px);line-height:.95;letter-spacing:-.03em;font-weight:500;color:var(--ink)}
+.tile .big.blue{color:var(--blue-2);text-shadow:0 0 30px var(--blue-glow)}
+.s01{display:flex;align-items:center;justify-content:center}
+.s01 .capa-bg{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60vw 50vh at 50% 50%,rgba(59,130,246,.22),transparent 60%),radial-gradient(ellipse 90vw 70vh at 50% 50%,rgba(59,130,246,.06),transparent 75%)}
+.s01 .capa-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.018) 1px,transparent 1px);background-size:clamp(40px,4.17vw,80px) clamp(40px,4.17vw,80px);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 40%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 40%,transparent 80%);opacity:.6}
+.s01 .capa-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;padding:0 var(--s-gut)}
+.s01 .capa-eyebrow{font-family:var(--font-mono);font-size:clamp(10px,.625vw,12px);letter-spacing:.32em;text-transform:uppercase;color:var(--blue-2);display:inline-flex;align-items:center;gap:clamp(12px,1.25vw,18px);margin-bottom:clamp(16px,1.25vw,24px)}
+.s01 .capa-eyebrow::before,.s01 .capa-eyebrow::after{content:"";width:clamp(20px,1.875vw,36px);height:1px;background:var(--blue);box-shadow:0 0 8px var(--blue-glow)}
+.s01 .capa-logo{width:clamp(220px,39.6vw,760px);display:flex;align-items:center;justify-content:center;margin:0}
+.s01 .capa-logo svg{width:100%;height:auto}
+.s01 .capa-slogan{font-size:clamp(28px,4.17vw,80px);line-height:1;letter-spacing:-.04em;font-weight:500;text-align:center;margin:clamp(8px,.83vw,16px) 0 0}
+.s01 .capa-slogan .on{color:var(--blue-2);text-shadow:0 0 40px var(--blue-glow)}
+.s01 .capa-pos{font-size:clamp(13px,1.15vw,22px);line-height:1.5;color:var(--ink-3);font-weight:300;text-align:center;max-width:880px;margin:clamp(20px,1.875vw,36px) 0 0;padding-top:clamp(16px,1.46vw,28px);border-top:1px solid var(--line)}
+.s01 .capa-foot{position:absolute;left:var(--s-gut);right:var(--s-gut);bottom:var(--s-chrome-y);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:clamp(9px,.625vw,12px);color:var(--ink-4);letter-spacing:.18em;text-transform:uppercase;z-index:10}
+.s02 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-xl)}
+.s02 .lead-row{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--s-xl);align-items:end}
+.s02 .headline{font-size:clamp(22px,3.96vw,76px);line-height:1.12;letter-spacing:-.03em;font-weight:500;margin:0}
+.s02 .headline .strike{color:var(--ink-4);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--ink-5);display:inline-block}
+.s02 .headline .em{color:var(--blue-2)}
+.s02 .sublead{font-size:clamp(13px,1.15vw,22px);line-height:1.5;color:var(--ink-3);font-weight:300;padding-bottom:16px;max-width:540px;border-left:1px solid var(--line);padding-left:clamp(16px,1.46vw,28px)}
+.s02 .pain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-sm);align-content:start}
+.pain{padding:clamp(18px,1.46vw,28px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 55%),var(--bg-1);display:flex;flex-direction:column;gap:clamp(8px,.625vw,12px)}
+.pain .n{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.16em}
+.pain .t{font-size:clamp(14px,1.15vw,22px);font-weight:500;letter-spacing:-.015em;line-height:1.2;color:var(--ink)}
+.pain .d{font-size:clamp(11px,.73vw,14px);color:var(--ink-3);font-weight:300;line-height:1.55}
+.s03 .frame{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-lg)}
+.s03 .quote{font-size:clamp(20px,4.06vw,78px);line-height:1.06;letter-spacing:-.03em;font-weight:400;max-width:1560px}
+.s03 .quote .em{color:var(--blue-2)}
+.s03 .impact{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-sm);align-content:end}
+.impact-tile{padding:clamp(20px,1.56vw,32px) clamp(18px,1.56vw,30px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 55%),var(--bg-1);display:flex;flex-direction:column;gap:clamp(8px,.73vw,14px)}
+.impact-tile .k{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.impact-tile .k::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue-glow)}
+.impact-tile .big{font-size:clamp(28px,3.33vw,64px);line-height:.95;letter-spacing:-.03em;font-weight:500}
+.impact-tile .v{font-size:clamp(11px,.833vw,16px);color:var(--ink-3);font-weight:300;line-height:1.5}
+.s04 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-lg)}
+.s04 .shift{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s-lg);align-items:stretch}
+.shift-col{padding:var(--s-pad-md);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-1);display:flex;flex-direction:column;gap:clamp(14px,1.25vw,24px)}
+.shift-col.from .h-lbl{color:var(--ink-3)}
+.shift-col.to{background:linear-gradient(180deg,rgba(59,130,246,.08),rgba(59,130,246,.02));border-color:rgba(59,130,246,.3)}
+.shift-col.to .h-lbl{color:var(--blue-2)}
+.shift-col .h-lbl{font-family:var(--font-mono);font-size:var(--t-mono-md);letter-spacing:.22em;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
+.shift-col.to .h-lbl::before{content:"";width:8px;height:8px;background:var(--blue);border-radius:50%;box-shadow:0 0 14px var(--blue-glow)}
+.shift-col.from .h-lbl::before{content:"";width:8px;height:8px;background:var(--ink-4);border-radius:50%}
+.shift-col h3{font-size:clamp(16px,1.98vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:0;max-width:460px}
+.shift-col.from h3{color:var(--ink-3)}
+.shift-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:clamp(10px,.73vw,14px)}
+.shift-col li{font-size:clamp(12px,.885vw,17px);line-height:1.5;color:var(--ink-2);font-weight:300;padding-left:22px;position:relative}
+.shift-col.from li{color:var(--ink-3)}
+.shift-col li::before{content:"—";position:absolute;left:0;color:var(--blue)}
+.shift-col.from li::before{color:var(--ink-4)}
+.shift-arrow{display:flex;align-items:center;justify-content:center;width:clamp(44px,4.2vw,80px)}
+.shift-arrow .pulse{width:clamp(40px,3.33vw,64px);height:clamp(40px,3.33vw,64px);border-radius:50%;background:var(--bg-0);border:1px solid rgba(59,130,246,.4);color:var(--blue-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:clamp(14px,1.25vw,24px);box-shadow:0 0 32px var(--blue-glow)}
+.s05 .frame{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-lg)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-sm);align-items:stretch}
+.why{padding:clamp(20px,2.08vw,40px) clamp(18px,1.875vw,36px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 55%),var(--bg-1);display:flex;flex-direction:column;gap:clamp(12px,.94vw,18px);justify-content:space-between}
+.why .yr{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.why .yr::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue-glow)}
+.why .stat{font-size:clamp(28px,4.58vw,88px);line-height:.9;letter-spacing:-.035em;font-weight:500;color:var(--ink)}
+.why .lbl{font-size:clamp(14px,1.15vw,22px);color:var(--ink);font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.why .src{font-size:clamp(11px,.73vw,14px);color:var(--ink-4);font-weight:300;line-height:1.55;font-family:var(--font-mono);letter-spacing:.02em;padding-top:clamp(12px,1.15vw,22px);border-top:1px solid var(--line);margin-top:auto}
+.s05 .why-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.15vw,22px);padding-top:clamp(16px,1.46vw,28px);border-top:1px solid var(--line);font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--ink-4);letter-spacing:.18em;text-transform:uppercase}
+.s05 .why-foot .lblrow{display:flex;flex-direction:column;gap:6px}
+.s05 .why-foot .lblrow b{color:var(--blue-2);font-weight:500}
+.s06 .frame{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-xl);align-items:stretch}
+.s06 .frame > div:first-child{display:flex;flex-direction:column;justify-content:center}
+.market-stack{display:flex;flex-direction:column;gap:clamp(14px,1.25vw,24px);justify-content:center;height:100%}
+.market-row{display:grid;grid-template-columns:clamp(60px,5vw,96px) 1fr auto;align-items:center;gap:clamp(16px,1.46vw,28px);padding:clamp(24px,2.71vw,52px) clamp(20px,2.29vw,44px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(90deg,rgba(255,255,255,.018),transparent 60%),var(--bg-1)}
+.market-row.tam{background:linear-gradient(90deg,rgba(59,130,246,.05),transparent 70%),var(--bg-1)}
+.market-row.sam{background:linear-gradient(90deg,rgba(59,130,246,.10),transparent 70%),var(--bg-1);border-color:rgba(59,130,246,.25)}
+.market-row.som{background:linear-gradient(90deg,rgba(59,130,246,.18),rgba(59,130,246,.03) 80%),var(--bg-1);border-color:rgba(59,130,246,.5)}
+.market-row .tag{font-family:var(--font-mono);font-size:clamp(13px,.94vw,18px);color:var(--blue-2);letter-spacing:.08em;font-weight:500}
+.market-row .name{font-size:clamp(14px,1.35vw,26px);color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.market-row .name .sub{display:block;font-size:clamp(11px,.833vw,16px);color:var(--ink-3);font-weight:300;margin-top:8px;line-height:1.5;letter-spacing:0}
+.market-row .val{font-size:clamp(22px,3.54vw,68px);line-height:.95;letter-spacing:-.025em;font-weight:500;color:var(--ink);text-align:right;white-space:nowrap}
+.market-row.som .val{color:var(--blue-2);text-shadow:0 0 24px var(--blue-glow)}
+.market-row .val small{display:block;font-size:clamp(10px,.73vw,14px);color:var(--ink-3);font-weight:300;letter-spacing:0;margin-top:6px;white-space:normal}
+.market-row.som .val small{color:var(--blue-3)}
+.s06 .market-foot{margin-top:clamp(14px,1.45vw,28px);padding-top:clamp(14px,1.25vw,24px);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.25vw,24px)}
+.s06 .market-foot .l{color:var(--ink-4);font-size:clamp(9px,.573vw,11px);letter-spacing:.22em;margin-bottom:6px;display:block;font-family:var(--font-mono);text-transform:uppercase}
+.s06 .market-foot .v{color:var(--ink-2);font-family:var(--font-display);font-size:clamp(11px,.833vw,16px);font-weight:300;line-height:1.5}
+.s07 .frame{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-xl);align-items:stretch}
+.icp-card{padding:clamp(24px,2.71vw,52px);border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.022),transparent 50%),var(--bg-1);display:flex;flex-direction:column;gap:clamp(16px,1.56vw,30px);justify-content:center}
+.icp-card .badge{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(59,130,246,.4);border-radius:100px;background:rgba(59,130,246,.08);font-family:var(--font-mono);font-size:var(--t-mono-sm);letter-spacing:.2em;color:var(--blue-2);text-transform:uppercase}
+.icp-card h3{font-size:clamp(18px,2.71vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:500;margin:0}
+.icp-card .quote{font-size:clamp(13px,1.15vw,22px);line-height:1.5;color:var(--ink-2);font-weight:300;font-style:italic;border-left:2px solid var(--blue);padding-left:22px;margin:0}
+.icp-card .why-buy{display:flex;flex-direction:column;gap:6px;padding-top:18px;border-top:1px solid var(--line)}
+.icp-card .why-buy-k{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.icp-card .why-buy p{font-size:clamp(12px,.885vw,17px);color:var(--ink-2);font-weight:300;line-height:1.55;margin:0}
+.icp-criteria{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.icp-criteria .row{display:grid;grid-template-columns:clamp(110px,10.4vw,200px) 1fr;gap:clamp(14px,1.25vw,24px);padding:clamp(14px,1.15vw,22px) 0;border-top:1px solid var(--line);align-items:baseline}
+.icp-criteria .row:last-child{border-bottom:1px solid var(--line)}
+.icp-criteria .row .k{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.16em;text-transform:uppercase}
+.icp-criteria .row .v{font-size:clamp(13px,1.09vw,21px);color:var(--ink);font-weight:400;line-height:1.45}
+.icp-criteria .row .v .faint{color:var(--ink-3);font-weight:300}
+.s08 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-lg)}
+.beachhead{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s-lg);align-items:stretch}
+.seg-score{display:flex;flex-direction:column;gap:clamp(10px,.73vw,14px)}
+.seg-row{display:grid;grid-template-columns:1fr auto clamp(110px,10.4vw,200px);align-items:center;gap:clamp(14px,1.25vw,24px);padding:clamp(14px,1.15vw,22px) clamp(16px,1.46vw,28px);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-1)}
+.seg-row.priority{border-color:rgba(59,130,246,.5);background:linear-gradient(90deg,rgba(59,130,246,.08),rgba(59,130,246,.01) 70%),var(--bg-1);box-shadow:0 0 24px rgba(59,130,246,.06)}
+.seg-row .name{font-size:clamp(13px,1.15vw,22px);color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.seg-row .name .sub{display:block;font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--ink-4);margin-top:4px;letter-spacing:.05em}
+.seg-row.priority .name .sub{color:var(--blue-2)}
+.seg-row .score{font-family:var(--font-mono);font-size:clamp(11px,.73vw,14px);color:var(--ink-3)}
+.seg-row.priority .score{color:var(--blue-2)}
+.seg-row .bar{width:100%;max-width:clamp(110px,10.4vw,200px);height:6px;background:var(--bg-3);border-radius:4px;position:relative;overflow:hidden}
+.seg-row .bar::after{content:"";position:absolute;left:0;top:0;bottom:0;background:var(--ink-4);border-radius:4px;width:var(--w,60%)}
+.seg-row.priority .bar::after{background:var(--blue);box-shadow:0 0 12px var(--blue-glow)}
+.beachhead-side{display:flex;flex-direction:column;gap:clamp(14px,1.25vw,24px)}
+.beachhead-side .why-label{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.beachhead-side h3{font-size:clamp(18px,1.875vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:0}
+.beachhead-side .pts{display:flex;flex-direction:column;gap:clamp(10px,.73vw,14px);margin-top:8px}
+.beachhead-side .pt{display:grid;grid-template-columns:clamp(28px,1.875vw,36px) 1fr;gap:clamp(10px,.83vw,16px);align-items:baseline}
+.beachhead-side .pt .n{font-family:var(--font-mono);font-size:clamp(11px,.677vw,13px);color:var(--blue-2);letter-spacing:.1em}
+.beachhead-side .pt .t{font-size:clamp(12px,.885vw,17px);color:var(--ink-2);font-weight:300;line-height:1.55}
+.s09 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-md)}
+.comp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:clamp(20px,2.5vw,48px)}
+.comp-table{display:grid;grid-template-columns:clamp(140px,10.4vw,200px) repeat(5,minmax(120px,1fr));border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--bg-1);min-width:760px}
+.comp-cell{padding:clamp(14px,1.15vw,22px) clamp(14px,1.25vw,24px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.comp-cell:nth-child(6n){border-right:none}
+.comp-cell.header{background:var(--bg-2);font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.comp-cell.row-label{background:var(--bg-2);font-size:clamp(12px,.885vw,17px);color:var(--ink);font-weight:500;letter-spacing:-.005em}
+.comp-cell.row-label .sub{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--ink-3);font-weight:300;letter-spacing:.06em;margin-top:2px}
+.comp-cell.fluxon{background:linear-gradient(180deg,rgba(59,130,246,.12),rgba(59,130,246,.03) 80%),var(--bg-1);color:var(--ink)}
+.comp-cell.fluxon.row-label{background:linear-gradient(180deg,rgba(59,130,246,.18),rgba(59,130,246,.05) 80%);color:var(--blue-2)}
+.comp-cell .v{font-size:clamp(11px,.781vw,15px);line-height:1.45;color:var(--ink-2);font-weight:300}
+.comp-cell.fluxon .v{color:var(--ink);font-weight:400}
+.comp-table > .comp-cell:nth-last-child(-n+6){border-bottom:none}
+.s10 .frame{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s-xl);align-items:center}
+.map-wrap{position:relative;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-1);aspect-ratio:1.05/1}
+.map-axis{position:absolute;background:var(--ink-5)}
+.map-axis.h{left:8%;right:8%;top:50%;height:1px}
+.map-axis.v{top:8%;bottom:8%;left:50%;width:1px}
+.map-label{position:absolute;font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--ink-4);letter-spacing:.18em;text-transform:uppercase}
+.map-label.top{top:18px;left:50%;transform:translateX(-50%)}
+.map-label.bot{bottom:18px;left:50%;transform:translateX(-50%)}
+.map-label.left{left:18px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left top}
+.map-label.right{right:18px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:right top}
+.map-point{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.map-point .dot{width:12px;height:12px;border-radius:50%;background:var(--ink-3);border:2px solid var(--bg-1)}
+.map-point .lbl{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--ink-3);letter-spacing:.05em;white-space:nowrap}
+.map-point.fluxon .dot{width:18px;height:18px;background:var(--blue);box-shadow:0 0 20px var(--blue-glow);border-color:var(--bg-0)}
+.map-point.fluxon .lbl{color:var(--blue-2);font-weight:500;font-size:clamp(11px,.73vw,14px);letter-spacing:.06em}
+.map-point.fluxon::after{content:"";position:absolute;left:50%;top:9px;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,var(--blue-glow),transparent 65%);z-index:-1}
+.gap-side{display:flex;flex-direction:column;gap:clamp(14px,1.25vw,24px);justify-content:center}
+.gap-side .key{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.gap-side h3{font-size:clamp(20px,2.4vw,46px);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:0}
+.gap-side .body{font-size:clamp(13px,1.15vw,22px);line-height:1.6}
+.gap-side .gap-list{display:flex;flex-direction:column;gap:clamp(14px,1.35vw,26px);margin-top:12px;padding-top:clamp(18px,1.67vw,32px);border-top:1px solid var(--line)}
+.gap-side .gap-item{display:grid;grid-template-columns:clamp(40px,3.33vw,64px) 1fr;gap:14px;align-items:center}
+.gap-side .gap-item .n{font-family:var(--font-mono);font-size:clamp(12px,.833vw,16px);color:var(--blue-2);letter-spacing:.1em}
+.gap-side .gap-item .t{font-size:clamp(13px,1.15vw,22px);color:var(--ink-2);font-weight:300;line-height:1.5}
+.s11 .frame{display:flex;flex-direction:column;justify-content:center}
+.s11 .label-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border:1px solid rgba(59,130,246,.4);border-radius:100px;background:rgba(59,130,246,.06);font-family:var(--font-mono);font-size:var(--t-mono-lg);color:var(--blue-2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:clamp(20px,2.08vw,40px)}
+.s11 .label-pill .dot{width:6px;height:6px;background:var(--blue);border-radius:50%;box-shadow:0 0 12px var(--blue-glow)}
+.s11 .statement{font-size:clamp(24px,5.42vw,104px);line-height:1;letter-spacing:-.04em;font-weight:500;max-width:1700px;margin:0}
+.s11 .statement .em{color:var(--blue-2)}
+.s11 .triad{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(28px,2.92vw,56px);padding-top:clamp(20px,1.875vw,36px);border-top:1px solid var(--line)}
+.s11 .triad .t{padding-right:clamp(18px,1.875vw,36px);border-right:1px solid var(--line)}
+.s11 .triad .t:last-child{border-right:none}
+.s11 .triad .k{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.s11 .triad .v{font-size:clamp(13px,1.04vw,20px);color:var(--ink-2);font-weight:300;line-height:1.45}
+.s12 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-md)}
+.s12 .product{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-lg);align-items:stretch}
+.modules{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:clamp(10px,.73vw,14px)}
+.module-tile{padding:clamp(14px,1.25vw,24px);border:1px solid var(--line);border-radius:var(--r-sm);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 50%),var(--bg-1);display:flex;flex-direction:column;gap:6px}
+.module-tile .n{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.16em}
+.module-tile .t{font-size:clamp(13px,.99vw,19px);color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.module-tile .d{font-size:clamp(11px,.677vw,13px);color:var(--ink-3);font-weight:300;line-height:1.5}
+.mock{border:1px solid var(--line);border-radius:var(--r-lg);background:repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0,rgba(255,255,255,.014) 1px,transparent 1px,transparent 14px),var(--bg-1);position:relative;overflow:hidden;min-height:clamp(280px,40vh,560px)}
+.mock .mock-chrome{position:absolute;top:18px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--ink-4);letter-spacing:.16em;text-transform:uppercase;z-index:2}
+.mock .mock-chrome .dots{display:flex;gap:6px}
+.mock .mock-chrome .dots span{width:8px;height:8px;border-radius:50%;background:var(--ink-5);display:block}
+.mock .mock-body{position:absolute;top:48px;left:18px;right:18px;bottom:18px;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:8px;background:var(--bg-0);overflow:hidden}
+.mock .mock-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
+.mock .mock-title{font-size:clamp(11px,.73vw,14px);font-weight:500;color:var(--ink)}
+.mock .mock-kpis{display:flex;gap:14px;flex-wrap:wrap}
+.mock .mock-kpi{font-family:var(--font-mono);font-size:9px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+.mock .mock-kpi b{color:var(--blue-2);display:block;font-size:clamp(11px,.83vw,16px);font-weight:500;margin-top:2px;font-family:var(--font-display)}
+.mock .mock-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex:1;min-height:0}
+.mock .mock-col{background:linear-gradient(180deg,var(--bg-2),var(--bg-1));border-radius:4px;display:flex;flex-direction:column;gap:4px;padding:6px;overflow:hidden}
+.mock .mock-evt{height:14%;background:rgba(59,130,246,.18);border-left:2px solid var(--blue);border-radius:2px;flex-shrink:0}
+.mock .mock-evt.alt{background:rgba(255,255,255,.04);border-left-color:var(--ink-4)}
+.s13 .frame{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-lg)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;align-content:center;padding-top:20px}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:clamp(24px,2.5vw,48px);height:1px;background:linear-gradient(to right,var(--line) 0%,var(--blue) 50%,var(--line) 100%)}
+.step{padding-right:clamp(20px,2.08vw,40px);position:relative;display:flex;flex-direction:column;justify-content:center}
+.step:last-child{padding-right:0}
+.step .node{width:clamp(48px,5vw,96px);height:clamp(48px,5vw,96px);border-radius:50%;border:1px solid rgba(59,130,246,.4);background:var(--bg-0);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:clamp(14px,1.35vw,26px);color:var(--blue-2);position:relative;z-index:2;box-shadow:0 0 24px var(--blue-glow);margin-bottom:clamp(20px,2.5vw,48px)}
+.step .lbl{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--ink-4);letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
+.step h4{font-size:clamp(18px,2.71vw,52px);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:0 0 clamp(14px,1.45vw,28px)}
+.step p{font-size:clamp(13px,1.15vw,22px);line-height:1.6;color:var(--ink-3);font-weight:300;margin:0;max-width:540px}
+.s13 .steps-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-sm);padding-top:clamp(18px,1.67vw,32px);border-top:1px solid var(--line)}
+.s13 .steps-foot .item{display:flex;flex-direction:column;gap:8px}
+.s13 .steps-foot .k{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.s13 .steps-foot .v{font-size:clamp(12px,.885vw,17px);color:var(--ink-2);font-weight:300;line-height:1.5}
+.s14 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-lg)}
+.diff-wrap{display:flex;flex-direction:column;gap:var(--s-sm)}
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-sm)}
+.diff-card{padding:clamp(20px,1.875vw,36px) clamp(18px,1.67vw,32px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 55%),var(--bg-1);display:flex;flex-direction:column;gap:clamp(8px,.73vw,14px)}
+.diff-card .idx{font-family:var(--font-mono);font-size:var(--t-mono-lg);color:var(--blue-2);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.diff-card .idx::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue-glow)}
+.diff-card h4{font-size:clamp(15px,1.56vw,30px);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:0}
+.diff-card p{font-size:clamp(11px,.833vw,16px);line-height:1.55;color:var(--ink-3);font-weight:300;margin:0}
+.diff-card .vs{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--ink-4);letter-spacing:.08em;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.diff-card .vs b{color:var(--ink-2);font-weight:400}
+.s15 .frame{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s-xl);align-items:center}
+.moat-stack{display:flex;flex-direction:column;gap:clamp(10px,.73vw,14px)}
+.moat-layer{padding:clamp(16px,1.25vw,24px) clamp(18px,1.46vw,28px);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-1);display:grid;grid-template-columns:clamp(60px,4.17vw,80px) 1fr;align-items:center;gap:clamp(14px,1.25vw,24px);position:relative;overflow:hidden}
+.moat-layer .lvl{font-family:var(--font-mono);font-size:clamp(11px,.677vw,13px);color:var(--blue-2);letter-spacing:.18em;text-transform:uppercase}
+.moat-layer .content{display:flex;flex-direction:column;gap:6px}
+.moat-layer h4{font-size:clamp(14px,1.25vw,24px);font-weight:500;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.moat-layer p{font-size:clamp(11px,.729vw,14px);color:var(--ink-3);font-weight:300;margin:0;line-height:1.55}
+.moat-layer.deep{background:linear-gradient(90deg,rgba(59,130,246,.12),rgba(59,130,246,.02) 80%),var(--bg-1);border-color:rgba(59,130,246,.4)}
+.moat-layer.deep::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);box-shadow:0 0 14px var(--blue-glow)}
+.s16 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-md)}
+.s16 .pillars{display:grid;grid-template-columns:1.55fr 1fr;gap:var(--s-sm)}
+.pillar{border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(24px,2.5vw,48px) clamp(22px,2.29vw,44px);display:flex;flex-direction:column;gap:clamp(14px,1.25vw,24px);position:relative;overflow:hidden}
+.pillar.primary{background:radial-gradient(ellipse at top right,rgba(59,130,246,.16),transparent 60%),var(--bg-1);border-color:rgba(59,130,246,.5)}
+.pillar.primary::after{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--blue-glow),transparent 65%);filter:blur(40px)}
+.pillar.secondary{background:var(--bg-1);opacity:.96}
+.pillar .badge{font-family:var(--font-mono);font-size:var(--t-mono-sm);letter-spacing:.22em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.pillar.primary .badge{color:var(--blue-2)}
+.pillar.primary .badge::before{content:"";width:6px;height:6px;background:var(--blue);border-radius:50%;box-shadow:0 0 12px var(--blue-glow)}
+.pillar.secondary .badge{color:var(--ink-4)}
+.pillar.secondary .badge::before{content:"";width:6px;height:6px;background:var(--ink-4);border-radius:50%}
+.pillar.primary h3{font-size:clamp(22px,3.33vw,64px);margin:0;font-weight:500;letter-spacing:-.035em;line-height:.98}
+.pillar.secondary h3{font-size:clamp(18px,1.875vw,36px);margin:0;font-weight:500;letter-spacing:-.02em;line-height:1.02;color:var(--ink-2)}
+.pillar .role-pill{font-family:var(--font-mono);font-size:var(--t-mono-sm);letter-spacing:.18em;text-transform:uppercase;padding:6px 14px;border-radius:6px;display:inline-block;align-self:flex-start}
+.pillar.primary .role-pill{color:var(--blue-2);border:1px solid rgba(59,130,246,.35);background:rgba(59,130,246,.08)}
+.pillar.secondary .role-pill{color:var(--ink-3);border:1px solid var(--line)}
+.pillar p.lead{font-size:clamp(12px,.938vw,18px);color:var(--ink-2)}
+.pillar.secondary p.lead{font-size:clamp(11px,.781vw,15px);color:var(--ink-3)}
+.pillar ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.pillar li{font-size:clamp(11px,.833vw,16px);color:var(--ink-2);display:flex;gap:12px;font-weight:300}
+.pillar li::before{content:"—";color:var(--blue)}
+.pillar.secondary li{font-size:clamp(10px,.729vw,14px);color:var(--ink-3)}
+.pillar.secondary li::before{color:var(--ink-4)}
+.pillar .foot{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.06em;margin-top:auto;padding-top:18px;border-top:1px solid rgba(59,130,246,.25)}
+.pillar.secondary .foot{color:var(--ink-4);border-top-color:var(--line)}
+.s17 .frame{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-md)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-sm);align-items:stretch}
+.plan{padding:clamp(20px,1.875vw,36px) clamp(18px,1.67vw,32px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-1);display:flex;flex-direction:column;gap:clamp(12px,1.04vw,20px);position:relative}
+.plan.featured{background:linear-gradient(180deg,rgba(59,130,246,.12),rgba(59,130,246,.02) 80%),var(--bg-1);border-color:rgba(59,130,246,.5);box-shadow:0 0 32px rgba(59,130,246,.08)}
+.plan .nm{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.plan .nm::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue-glow)}
+.plan .price{display:flex;align-items:baseline;gap:8px;margin:4px 0}
+.plan .price .v{font-size:clamp(28px,3.33vw,64px);line-height:.95;letter-spacing:-.035em;font-weight:500}
+.plan .price .u{font-size:clamp(12px,.938vw,18px);color:var(--ink-3);font-weight:300}
+.plan .for{font-size:clamp(11px,.781vw,15px);color:var(--ink-3);font-weight:300;line-height:1.5;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.plan ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.plan li{font-size:clamp(11px,.781vw,15px);color:var(--ink-2);font-weight:300;line-height:1.45;display:flex;gap:12px}
+.plan li::before{content:"—";color:var(--blue);flex-shrink:0}
+.plan .badge-feat{position:absolute;top:-1px;right:24px;padding:6px 12px;background:var(--blue);color:var(--bg-0);font-family:var(--font-mono);font-size:var(--t-mono-sm);letter-spacing:.2em;text-transform:uppercase;border-radius:0 0 6px 6px;font-weight:500}
+.pricing-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-sm);padding-top:clamp(16px,1.46vw,28px);border-top:1px solid var(--line)}
+.pricing-foot .item{display:flex;flex-direction:column;gap:8px}
+.pricing-foot .k{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.pricing-foot .v{font-size:clamp(11px,.833vw,16px);color:var(--ink-2);font-weight:300;line-height:1.5}
+.s18 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-lg)}
+.ue-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s-lg);align-items:stretch}
+.ue-stack{display:flex;flex-direction:column;gap:clamp(10px,.83vw,16px)}
+.ue-row{padding:clamp(16px,1.46vw,28px) clamp(18px,1.67vw,32px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(90deg,rgba(255,255,255,.018),transparent 60%),var(--bg-1);display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(18px,1.67vw,32px)}
+.ue-row .left{display:flex;flex-direction:column;gap:6px}
+.ue-row .k{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.ue-row .t{font-size:clamp(13px,.938vw,18px);color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.ue-row .d{font-size:clamp(11px,.677vw,13px);color:var(--ink-3);font-weight:300;line-height:1.4}
+.ue-row .num{font-size:clamp(18px,2.19vw,42px);line-height:1;letter-spacing:-.025em;font-weight:500}
+.ue-row.highlight{background:linear-gradient(90deg,rgba(59,130,246,.12),rgba(59,130,246,.02) 70%),var(--bg-1);border-color:rgba(59,130,246,.4)}
+.ue-row.highlight .num{color:var(--blue-2);text-shadow:0 0 20px var(--blue-glow)}
+.ue-narrative{padding:clamp(20px,1.875vw,36px) clamp(18px,1.67vw,32px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-1);display:flex;flex-direction:column;gap:clamp(12px,.94vw,18px)}
+.ue-narrative .label{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.ue-narrative h4{font-size:clamp(16px,1.56vw,30px);line-height:1.15;letter-spacing:-.015em;font-weight:500;margin:0}
+.ue-narrative p{font-size:clamp(11px,.833vw,16px);color:var(--ink-2);font-weight:300;line-height:1.55;margin:0}
+.ue-narrative .logic{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid var(--line);margin-top:8px}
+.ue-narrative .logic .row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:18px}
+.ue-narrative .logic .row .l{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--ink-3);letter-spacing:.08em}
+.ue-narrative .logic .row .r{font-family:var(--font-mono);font-size:clamp(11px,.729vw,14px);color:var(--blue-2)}
+.s19 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-md)}
+.gtm-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s-lg)}
+.funnel{display:flex;flex-direction:column;gap:clamp(10px,.625vw,12px)}
+.funnel-row{padding:clamp(14px,1.15vw,22px) clamp(16px,1.46vw,28px);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-1);display:grid;grid-template-columns:clamp(60px,4.17vw,80px) 1fr auto;align-items:center;gap:clamp(14px,1.25vw,24px);position:relative}
+.funnel-row .n{font-family:var(--font-mono);font-size:clamp(11px,.729vw,14px);color:var(--blue-2);letter-spacing:.18em}
+.funnel-row .t{font-size:clamp(13px,1.04vw,20px);color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.funnel-row .t .sub{display:block;font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--ink-3);font-weight:300;margin-top:4px;letter-spacing:.04em}
+.funnel-row .badge{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.16em;padding:6px 12px;border:1px solid rgba(59,130,246,.3);border-radius:100px;background:rgba(59,130,246,.06);white-space:nowrap}
+.funnel-row.featured{border-color:rgba(59,130,246,.45);background:linear-gradient(90deg,rgba(59,130,246,.08),rgba(59,130,246,.01) 80%),var(--bg-1)}
+.gtm-side{display:flex;flex-direction:column;gap:clamp(14px,1.25vw,24px)}
+.gtm-side .label{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.gtm-side h3{font-size:clamp(16px,1.67vw,32px);line-height:1.15;letter-spacing:-.015em;font-weight:500;margin:0}
+.gtm-side .keypoints{display:flex;flex-direction:column;gap:clamp(10px,.73vw,14px);padding-top:clamp(16px,1.25vw,24px);border-top:1px solid var(--line)}
+.gtm-side .kp{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:baseline}
+.gtm-side .kp .ico{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.06em}
+.gtm-side .kp .t{font-size:clamp(11px,.833vw,16px);color:var(--ink-2);font-weight:300;line-height:1.55}
+.s20 .frame{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-lg)}
+.expansion{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;padding-top:32px;align-content:start}
+.expansion::before{content:"";position:absolute;left:0;right:0;top:clamp(80px,5.42vw,104px);height:1px;background:linear-gradient(to right,var(--blue) 0%,var(--blue) 25%,var(--line) 35%,var(--line) 100%)}
+.exp-stage{padding-right:clamp(18px,1.875vw,36px);position:relative}
+.exp-stage:last-child{padding-right:0}
+.exp-stage .node{width:18px;height:18px;border-radius:50%;background:var(--bg-0);border:1px solid var(--line);margin-top:clamp(70px,5vw,96px);position:relative;z-index:2}
+.exp-stage.now .node{background:var(--blue);border-color:var(--blue);box-shadow:0 0 18px var(--blue-glow)}
+.exp-stage.next .node{background:var(--blue-deep);border-color:var(--blue)}
+.exp-stage .ph{font-family:var(--font-mono);font-size:var(--t-mono-lg);color:var(--ink-4);letter-spacing:.22em;text-transform:uppercase;margin-top:30px}
+.exp-stage.now .ph{color:var(--blue-2)}
+.exp-stage .yr{font-family:var(--font-mono);font-size:clamp(11px,.781vw,15px);color:var(--blue-2);letter-spacing:.06em;margin-top:10px}
+.exp-stage h4{font-size:clamp(16px,2.08vw,40px);margin:10px 0 14px;line-height:1.08;letter-spacing:-.02em;font-weight:500}
+.exp-stage p{font-size:clamp(12px,.938vw,18px);line-height:1.65;color:var(--ink-3);font-weight:300;margin:0}
+.exp-stage.now p{color:var(--ink-2)}
+.exp-stage .mark{position:absolute;top:-8px;left:-2px;font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.4);border-radius:6px;box-shadow:0 0 16px var(--blue-glow)}
+.s20 .exp-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-sm);padding-top:clamp(18px,1.46vw,28px);border-top:1px solid var(--line)}
+.s20 .exp-foot .col{display:flex;flex-direction:column;gap:6px}
+.s20 .exp-foot .k{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.s20 .exp-foot .v{font-size:clamp(11px,.833vw,16px);color:var(--ink-2);font-weight:300;line-height:1.5}
+.s21 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-lg)}
+.research-grid{display:grid;grid-template-rows:auto 1fr;gap:clamp(16px,1.25vw,24px);align-items:stretch}
+.research-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.15vw,22px)}
+.research-stats .tile{padding:clamp(24px,2.92vw,56px) clamp(20px,2.29vw,44px);gap:clamp(12px,1.15vw,22px)}
+.research-stats .tile .big{font-size:clamp(40px,6.25vw,120px);line-height:.88;letter-spacing:-.035em}
+.research-stats .tile .k{font-size:clamp(11px,.729vw,14px);letter-spacing:.2em}
+.research-stats .tile .d{font-size:clamp(12px,.99vw,19px);line-height:1.55;max-width:380px}
+.research-synth{padding:clamp(24px,2.71vw,52px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 50%),var(--bg-1);display:flex;flex-direction:column;gap:clamp(14px,1.35vw,26px);justify-content:center}
+.research-synth-label{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px}
+.research-synth-label::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue-glow)}
+.research-synth h4{font-size:clamp(18px,2.4vw,46px);line-height:1.15;letter-spacing:-.02em;font-weight:500;margin:0;max-width:1300px}
+.research-synth p{font-size:clamp(13px,1.15vw,22px);line-height:1.6;color:var(--ink-2);font-weight:300;margin:0;max-width:1400px}
+.s22 .frame{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-md)}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-sm);align-items:stretch}
+.insight{padding:clamp(24px,2.29vw,44px) clamp(20px,2.08vw,40px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 50%),var(--bg-1);display:flex;flex-direction:column;gap:clamp(16px,1.67vw,32px);justify-content:space-between}
+.insight .tag{font-family:var(--font-mono);font-size:var(--t-mono-lg);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.insight .tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue-glow)}
+.insight .quote{font-size:clamp(15px,1.67vw,32px);line-height:1.35;color:var(--ink);font-weight:400;letter-spacing:-.015em;font-style:italic;border-left:2px solid var(--blue);padding-left:clamp(18px,1.46vw,28px);margin:0}
+.insight .interp{font-size:clamp(12px,.99vw,19px);color:var(--ink-3);font-weight:300;line-height:1.6;padding:clamp(14px,1.25vw,24px) 0;border-top:1px solid var(--line)}
+.insight .source{font-family:var(--font-mono);font-size:clamp(11px,.729vw,14px);color:var(--ink-4);letter-spacing:.1em;margin-top:auto}
+.s22 .ins-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-sm);padding-top:clamp(16px,1.46vw,28px);border-top:1px solid var(--line)}
+.s22 .ins-foot .item{display:flex;flex-direction:column;gap:6px}
+.s22 .ins-foot .k{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.s22 .ins-foot .v{font-size:clamp(12px,.885vw,17px);color:var(--ink-2);font-weight:300;line-height:1.5}
+.s24 .frame{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-lg)}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;align-content:start}
+.roadmap::before{content:"";position:absolute;left:0;right:0;top:36px;height:1px;background:linear-gradient(to right,var(--blue) 0%,var(--blue) 25%,var(--line) 35%,var(--line) 100%)}
+.rphase{padding-right:clamp(18px,1.67vw,32px);position:relative}
+.rphase:last-child{padding-right:0}
+.rphase .node{width:16px;height:16px;border-radius:50%;background:var(--bg-0);border:1px solid var(--line);margin-top:28px;position:relative;z-index:2}
+.rphase.active .node{background:var(--blue);border-color:var(--blue);box-shadow:0 0 18px var(--blue-glow)}
+.rphase .ph{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--ink-4);letter-spacing:.22em;text-transform:uppercase;margin-top:36px}
+.rphase.active .ph{color:var(--blue-2)}
+.rphase .horizon{font-family:var(--font-mono);font-size:clamp(11px,.677vw,13px);color:var(--blue-2);letter-spacing:.04em;margin-top:10px}
+.rphase h4{font-size:clamp(15px,1.56vw,30px);margin:12px 0 14px;line-height:1.08;letter-spacing:-.02em;font-weight:500}
+.rphase ul{padding:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.rphase li{font-size:clamp(11px,.781vw,15px);line-height:1.5;color:var(--ink-3);font-weight:300;padding-left:14px;position:relative}
+.rphase li::before{content:"—";position:absolute;left:0;color:var(--blue)}
+.rphase.active li{color:var(--ink-2)}
+.rphase .now{position:absolute;top:-10px;left:-2px;font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.4);border-radius:6px;box-shadow:0 0 16px var(--blue-glow)}
+.roadmap-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-sm)}
+.roadmap-foot .rf-item{padding:clamp(14px,1.04vw,20px) clamp(16px,1.25vw,24px);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-1);display:flex;flex-direction:column;gap:6px}
+.roadmap-foot .k{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.roadmap-foot .v{font-size:clamp(12px,.885vw,17px);color:var(--ink-2);font-weight:400;letter-spacing:-.005em}
+.s25 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-md)}
+.proj-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-lg)}
+.proj-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.proj-table{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--bg-1);min-width:480px}
+.proj-table .row{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;border-bottom:1px solid var(--line)}
+.proj-table .row:last-child{border-bottom:none}
+.proj-table .row .cell{padding:clamp(14px,1.15vw,22px) clamp(14px,1.25vw,24px);display:flex;flex-direction:column;gap:4px;justify-content:center;border-right:1px solid var(--line)}
+.proj-table .row .cell:last-child{border-right:none}
+.proj-table .row.header{background:var(--bg-2)}
+.proj-table .row.header .cell{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.18em;text-transform:uppercase;padding:clamp(12px,.833vw,16px) clamp(14px,1.25vw,24px)}
+.proj-table .row.featured{background:linear-gradient(90deg,rgba(59,130,246,.08),transparent 70%)}
+.proj-table .row .label{font-size:clamp(11px,.833vw,16px);color:var(--ink);font-weight:500;letter-spacing:-.005em}
+.proj-table .row .label .sub{display:block;font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--ink-3);font-weight:300;margin-top:4px;letter-spacing:.04em}
+.proj-table .row .val{font-size:clamp(14px,1.25vw,24px);color:var(--ink);font-weight:500;letter-spacing:-.015em;line-height:1}
+.proj-table .row .val .sub{display:block;font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--ink-3);font-weight:300;margin-top:6px;letter-spacing:.04em}
+.proj-table .row.featured .val{color:var(--blue-2)}
+.proj-side{display:flex;flex-direction:column;gap:var(--s-sm)}
+.proj-side .assumptions{padding:clamp(18px,1.67vw,32px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-1);display:flex;flex-direction:column;gap:clamp(10px,.73vw,14px)}
+.proj-side .assumptions .label{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.proj-side .assumptions h4{font-size:clamp(14px,1.25vw,24px);line-height:1.15;letter-spacing:-.01em;font-weight:500;margin:0}
+.proj-side .assumptions ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.proj-side .assumptions li{font-size:clamp(11px,.781vw,15px);color:var(--ink-3);font-weight:300;line-height:1.55;padding-left:18px;position:relative}
+.proj-side .assumptions li::before{content:"—";position:absolute;left:0;color:var(--blue)}
+.proj-side .assumptions p{font-size:clamp(11px,.781vw,15px);color:var(--ink-3);font-weight:300;line-height:1.55;margin:0}
+.s26{background:var(--bg-0)}
+.s26 .frame{display:flex;flex-direction:column;justify-content:center}
+.s26 .vision{font-size:clamp(20px,4.375vw,84px);line-height:1.05;letter-spacing:-.035em;font-weight:400;max-width:1600px;margin:0}
+.s26 .vision .em{color:var(--blue-2)}
+.s26 .platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-sm);margin-top:clamp(28px,3.33vw,64px);padding-top:clamp(20px,1.875vw,36px);border-top:1px solid var(--line)}
+.s26 .platform{padding:clamp(16px,1.25vw,24px);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-1);display:flex;flex-direction:column;gap:8px}
+.s26 .platform.now{background:linear-gradient(180deg,rgba(59,130,246,.12),rgba(59,130,246,.01) 80%),var(--bg-1);border-color:rgba(59,130,246,.4)}
+.s26 .platform .n{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.s26 .platform:not(.now) .n{color:var(--ink-4)}
+.s26 .platform h4{font-size:clamp(14px,1.15vw,22px);margin:0;font-weight:500;letter-spacing:-.01em}
+.s26 .platform:not(.now) h4{color:var(--ink-3)}
+.s26 .platform p{font-size:clamp(11px,.677vw,13px);color:var(--ink-4);font-weight:300;line-height:1.5;margin:4px 0 0}
+.s27 .frame{display:grid;grid-template-rows:auto 1fr;gap:var(--s-lg)}
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-sm)}
+.member{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg-1);overflow:hidden;display:flex;flex-direction:column}
+.member .photo{aspect-ratio:3/4;background:linear-gradient(135deg,var(--bg-2),var(--bg-1));overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.member .photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:grayscale(.05) contrast(1.02)}
+.member .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(11,13,20,.55));pointer-events:none;z-index:2}
+.member .info{padding:clamp(14px,1.15vw,22px) clamp(14px,1.15vw,22px) clamp(16px,1.25vw,24px);border-top:1px solid var(--line)}
+.member .name{font-size:clamp(13px,1.15vw,22px);font-weight:500;letter-spacing:-.015em}
+.member .role{font-family:var(--font-mono);font-size:var(--t-mono-md);color:var(--blue-2);letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
+.s28 .frame{display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-lg)}
+.ask-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-xl);align-items:end}
+.ask-head .lead-text{font-size:clamp(13px,1.25vw,24px);line-height:1.45;color:var(--ink-2);font-weight:300;max-width:720px}
+.ask-head .lead-text .em{color:var(--blue-2)}
+.ask-list{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-sm);align-items:stretch}
+.ask{padding:clamp(24px,2.29vw,44px) clamp(20px,2.08vw,40px);border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 55%),var(--bg-1);display:flex;flex-direction:column;gap:clamp(14px,1.67vw,32px);justify-content:space-between}
+.ask .n{font-family:var(--font-mono);font-size:clamp(11px,.781vw,15px);color:var(--blue-2);letter-spacing:.16em;display:inline-flex;align-items:center;gap:12px}
+.ask .n::before{content:"";width:6px;height:6px;background:var(--blue);border-radius:50%;box-shadow:0 0 10px var(--blue-glow)}
+.ask .t{font-size:clamp(16px,2.19vw,42px);font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.ask .d{font-size:clamp(12px,.99vw,19px);color:var(--ink-3);font-weight:300;line-height:1.6}
+.s28 .ask-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-sm);padding-top:clamp(16px,1.46vw,28px);border-top:1px solid var(--line)}
+.s28 .ask-foot .item{display:flex;flex-direction:column;gap:6px}
+.s28 .ask-foot .k{font-family:var(--font-mono);font-size:var(--t-mono-sm);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase}
+.s28 .ask-foot .v{font-size:clamp(12px,.885vw,17px);color:var(--ink-2);font-weight:300;line-height:1.5}
+.s29 .frame{display:grid;grid-template-rows:1fr auto auto;gap:clamp(20px,2.92vw,56px);align-items:center;justify-items:center;text-align:center;padding-bottom:clamp(40px,5vw,96px)}
+.s29 .hero{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%}
+.s29 .wordmark{font-size:clamp(56px,11.46vw,220px);line-height:.95;letter-spacing:-.05em;font-weight:500;margin:0 0 clamp(20px,2.08vw,40px);text-align:center}
+.s29 .wordmark .on{color:var(--blue-2);text-shadow:0 0 60px var(--blue-glow)}
+.s29 .slogan-foot{font-size:clamp(16px,1.67vw,32px);color:var(--ink-2);font-weight:300;letter-spacing:-.005em;text-align:center}
+.s29 .slogan-foot span{color:var(--blue-2)}
+.s29 .final{font-size:clamp(13px,1.15vw,22px);color:var(--ink-3);font-weight:300;margin:clamp(16px,1.46vw,28px) auto 0;max-width:1100px;font-style:italic;text-align:center}
+.s29 .cta-strip{padding:clamp(16px,1.25vw,24px) clamp(22px,1.875vw,36px);border:1px solid rgba(59,130,246,.35);border-radius:100px;background:linear-gradient(90deg,rgba(59,130,246,.08),rgba(59,130,246,.02));display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(59,130,246,.08);align-self:center;max-width:900px;width:100%}
+.s29 .cta-line{display:inline-flex;align-items:center;gap:16px}
+.s29 .cta-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 14px var(--blue-glow);animation:cta-pulse 2.4s ease-in-out infinite}
+@keyframes cta-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.s29 .cta-text{font-size:clamp(13px,1.04vw,20px);color:var(--ink);font-weight:400;letter-spacing:-.01em}
+.s29 .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,540px));justify-content:center;gap:clamp(16px,1.46vw,28px);max-width:1200px;margin:0 auto;width:100%}
+.s29 .contact{padding:clamp(24px,2.29vw,44px) clamp(20px,2.5vw,48px);border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-1);display:flex;flex-direction:column;gap:clamp(14px,1.15vw,22px);align-items:center;text-align:center}
+.s29 .contact .lbl{font-family:var(--font-mono);font-size:var(--t-mono-lg);color:var(--blue-2);letter-spacing:.22em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.s29 .contact .lbl::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue-glow)}
+.s29 .contact .ph{padding:clamp(14px,1.15vw,22px) clamp(16px,1.25vw,24px);border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font-family:var(--font-mono);font-size:clamp(14px,1.25vw,24px);letter-spacing:.02em;border-radius:8px;width:100%;text-align:center;word-break:break-all}
+body[data-atmosphere="editorial"] .slide:not(.grid-bg):not(.s01){background-image:linear-gradient(to right,rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.022) 1px,transparent 1px);background-size:clamp(40px,4.17vw,80px) clamp(40px,4.17vw,80px);background-color:var(--bg-0)}
+@media (max-width:1200px){
+  .s02 .lead-row{grid-template-columns:1fr;gap:var(--s-md)}
+  .s02 .pain-grid{grid-template-columns:repeat(2,1fr)}
+  .s03 .impact{grid-template-columns:repeat(2,1fr)}
+  .s05 .why-grid{grid-template-columns:repeat(2,1fr)}
+  .s05 .why-foot{grid-template-columns:repeat(2,1fr)}
+  .s06 .frame{grid-template-columns:1fr;gap:var(--s-md)}
+  .s07 .frame{grid-template-columns:1fr;gap:var(--s-md)}
+  .beachhead{grid-template-columns:1fr;gap:var(--s-md)}
+  .s10 .frame{grid-template-columns:1fr;gap:var(--s-md)}
+  .map-wrap{aspect-ratio:1.4/1;max-height:50vh}
+  .s11 .triad{grid-template-columns:1fr;gap:var(--s-md)}
+  .s11 .triad .t{padding-right:0;border-right:none;padding-bottom:var(--s-sm);border-bottom:1px solid var(--line)}
+  .s11 .triad .t:last-child{border-bottom:none;padding-bottom:0}
+  .s12 .product{grid-template-columns:1fr;gap:var(--s-md)}
+  .modules{grid-template-rows:auto}
+  .s13 .steps{grid-template-columns:1fr;gap:var(--s-md);align-content:start}
+  .s13 .steps::before{display:none}
+  .step{padding-right:0}
+  .s13 .steps-foot{grid-template-columns:1fr}
+  .diff-grid{grid-template-columns:repeat(2,1fr)}
+  .s15 .frame{grid-template-columns:1fr;gap:var(--s-md)}
+  .s16 .pillars{grid-template-columns:1fr;gap:var(--s-sm)}
+  .plans{grid-template-columns:1fr;gap:var(--s-sm)}
+  .pricing-foot{grid-template-columns:1fr}
+  .ue-grid{grid-template-columns:1fr;gap:var(--s-md)}
+  .gtm-grid{grid-template-columns:1fr;gap:var(--s-md)}
+  .expansion{grid-template-columns:repeat(2,1fr);gap:var(--s-md)}
+  .expansion::before{display:none}
+  .exp-stage{padding-right:0}
+  .exp-stage .node{margin-top:0}
+  .exp-stage .ph{margin-top:0}
+  .s20 .exp-foot{grid-template-columns:repeat(2,1fr)}
+  .insights{grid-template-columns:1fr;gap:var(--s-sm)}
+  .s22 .ins-foot{grid-template-columns:1fr}
+  .roadmap{grid-template-columns:repeat(2,1fr);gap:var(--s-md)}
+  .roadmap::before{display:none}
+  .rphase{padding-right:0}
+  .roadmap-foot{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr;gap:var(--s-md)}
+  .s26 .platforms{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:repeat(3,1fr)}
+  .ask-head{grid-template-columns:1fr;gap:var(--s-md)}
+  .ask-list{grid-template-columns:repeat(2,1fr)}
+  .s28 .ask-foot{grid-template-columns:1fr}
+  .s29 .contacts{grid-template-columns:1fr;max-width:540px}
+}
+@media (max-width:767px){
+  :root{--s-frame-y:clamp(72px,12vh,120px);--s-chrome-y:clamp(14px,2.5vh,28px)}
+  .nav-controls{bottom:14px;right:14px;position:fixed}
+  .nav-btn{width:42px;height:42px}
+  .hint{display:none}
+  .counter{left:14px;bottom:14px;position:fixed}
+  html,body{overflow:auto}
+  .deck{position:relative;height:auto;overflow:visible}
+  .slides-wrap{height:auto}
+  .slide{position:relative;inset:auto;height:auto;min-height:100svh;opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important;border-bottom:1px solid var(--line)}
+  .progress{position:fixed}
+  .s02 .pain-grid{grid-template-columns:1fr}
+  .s03 .impact{grid-template-columns:1fr}
+  .s04 .shift{grid-template-columns:1fr;gap:var(--s-sm)}
+  .shift-arrow{width:100%;transform:rotate(90deg)}
+  .s05 .why-grid{grid-template-columns:1fr}
+  .s05 .why-foot{grid-template-columns:1fr 1fr}
+  .market-row{grid-template-columns:1fr;gap:10px;text-align:left}
+  .market-row .val{text-align:left}
+  .seg-row{grid-template-columns:1fr;gap:10px}
+  .seg-row .bar{max-width:none}
+  .icp-criteria .row{grid-template-columns:1fr;gap:6px}
+  .icp-card{padding:24px 20px}
+  .modules{grid-template-columns:1fr}
+  .diff-grid{grid-template-columns:1fr}
+  .moat-layer{grid-template-columns:1fr;gap:8px}
+  .ue-row{grid-template-columns:1fr;gap:10px}
+  .ue-row .num{font-size:clamp(28px,8vw,42px)}
+  .funnel-row{grid-template-columns:1fr;gap:8px}
+  .funnel-row .badge{justify-self:flex-start}
+  .expansion{grid-template-columns:1fr}
+  .s20 .exp-foot{grid-template-columns:1fr}
+  .research-stats{grid-template-columns:1fr}
+  .roadmap{grid-template-columns:1fr}
+  .proj-table{min-width:0}
+  .proj-table .row{grid-template-columns:1.4fr 1fr 1fr 1fr}
+  .proj-table .row .cell{padding:12px 10px}
+  .s26 .platforms{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .ask-list{grid-template-columns:1fr}
+  .s29 .contacts{grid-template-columns:1fr;max-width:none}
+  .s29 .wordmark{font-size:clamp(48px,18vw,120px)}
+  .s11 .statement{font-size:clamp(22px,7vw,48px)}
+  .s02 .headline{font-size:clamp(22px,6.5vw,42px)}
+  .s03 .quote{font-size:clamp(20px,6.5vw,40px)}
+  .s26 .vision{font-size:clamp(18px,5.5vw,36px)}
+  .chrome .section{display:none}
+}
+@media (max-width:480px){
+  .team-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .frame{left:18px;right:18px}
+  .chrome{left:18px;right:18px}
+  .s01 .capa-foot{left:18px;right:18px;font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){.slide,.progress-bar,.cta-dot{transition:none!important;animation:none!important}}
+@media print{body{overflow:visible}.deck{position:static;height:auto}.slide{position:relative;page-break-after:always;opacity:1!important;visibility:visible!important;transform:none!important;height:auto;min-height:100vh}.nav-controls,.counter,.progress,.hint{display:none!important}}
+</style>
+</head>
+<body data-atmosphere="editorial">
+
+<div class="progress"><div class="progress-bar"></div></div>
+<div class="hint"><span>NAVEGAÇÃO</span><span><kbd>←</kbd> <kbd>→</kbd></span><span><kbd>F</kbd> Fullscreen</span></div>
+<div class="counter"><b id="cur">01</b> / <span id="tot">28</span></div>
+<div class="nav-controls">
+  <button class="nav-btn" id="prev" aria-label="Slide anterior"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <button class="nav-btn" id="next" aria-label="Próximo slide"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+</div>
+
+<main class="deck"><div class="slides-wrap">
+
+<!-- 01 — CAPA -->
+<section class="slide s01" data-label="Capa">
+  <div class="capa-bg"></div>
+  <div class="capa-wrap">
+    <div class="capa-eyebrow">Pitch Deck · 2026</div>
+    <div class="capa-logo">
+      <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" aria-label="FluxON">
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+        <text x="380" y="130" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="140" font-weight="600" letter-spacing="-6" fill="#FFFFFF">Flux<tspan fill="url(#lg1)">ON</tspan></text>
+        <line x1="80" y1="170" x2="680" y2="170" stroke="#1C2230" stroke-width="1"/>
+        <circle cx="80" cy="170" r="3" fill="#3B82F6"/><circle cx="680" cy="170" r="3" fill="#3B82F6"/>
+      </svg>
+    </div>
+    <h1 class="capa-slogan">Organize. Automatize. <span class="on">Cresça.</span></h1>
+    <p class="capa-pos">A camada de organização operacional para milhões de negócios locais de serviço no Brasil — começando pela agenda.</p>
+  </div>
+  <div class="capa-foot"><div>Confidencial · São Paulo · 2026</div><div>FluxON</div></div>
+</section>
+
+<!-- 02 — PROBLEMA -->
+<section class="slide s02" data-label="O Problema">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">PROBLEMA · 01/05</div></div>
+  <div class="frame">
+    <div class="lead-row">
+      <div>
+        <div class="eyebrow">O problema</div>
+        <h2 class="headline">Negócios não quebram<br/><span class="strike">por falta de esforço.</span><br/><span class="em">Quebram por falta de organização.</span></h2>
+      </div>
+      <p class="sublead">O dono da barbearia, da clínica, do studio. Tem cliente, tem movimento, tem equipe. Não tem previsibilidade. Trabalha mais e ganha proporcionalmente menos.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain"><div class="n">01 · Agenda</div><div class="t">Operação no WhatsApp pessoal</div><div class="d">Mensagens misturadas com vida pessoal. Sem registro, sem histórico, sem visão consolidada.</div></div>
+      <div class="pain"><div class="n">02 · Receita</div><div class="t">Horário vago vira prejuízo</div><div class="d">Cliente não vem, ninguém é avisado. O slot some — junto com a margem do mês.</div></div>
+      <div class="pain"><div class="n">03 · Cliente</div><div class="t">Quem voltou, quem sumiu</div><div class="d">Sem histórico não há reativação, fidelização nem programa de retorno possível.</div></div>
+      <div class="pain"><div class="n">04 · Equipe</div><div class="t">Tudo passa pelo dono</div><div class="d">A operação trava sem ele. Cada decisão depende do celular pessoal do fundador.</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Problema</div><div class="num"><b>02</b> / 28</div></div>
+</section>
+
+<!-- 03 — POR QUE IMPORTA -->
+<section class="slide s03 glow-r" data-label="Por que importa">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">PROBLEMA · 02/05</div></div>
+  <div class="frame">
+    <div class="eyebrow">Por que isso importa</div>
+    <p class="quote"><span class="em">60%</span> das empresas brasileiras fecham em até cinco anos — e a causa principal não é mercado, nem capital. <span class="em">É gestão.</span></p>
+    <div class="impact">
+      <div class="impact-tile"><div class="k">Empresas BR</div><div class="big">60%</div><div class="v">Fecham em até 5 anos. Gestão é a causa #1. IBGE, 2022.</div></div>
+      <div class="impact-tile"><div class="k">MEIs</div><div class="big">29%</div><div class="v">Fecham em até 5 anos. Mesma causa principal. SEBRAE, 2020.</div></div>
+      <div class="impact-tile"><div class="k">Preferência</div><div class="big">74%</div><div class="v">Dos brasileiros preferem agendar serviços online. Opinion Box, 2024.</div></div>
+      <div class="impact-tile"><div class="k">Canal</div><div class="big">197M</div><div class="v">Usuários de WhatsApp no Brasil — onde a desordem mora hoje.</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Por que importa</div><div class="num"><b>03</b> / 28</div></div>
+</section>
+
+<!-- 04 — MUDANÇA DE MERCADO -->
+<section class="slide s04" data-label="Mudança de Mercado">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">PROBLEMA · 03/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Mudança de mercado · Tese</div>
+      <h2 class="h2">O mercado mudou de lado.<br/><span class="em">Os sistemas, não.</span></h2>
+    </div>
+    <div class="shift">
+      <div class="shift-col from">
+        <div class="h-lbl">Mercado antes</div>
+        <h3>SaaS feito para empresas grandes, vendido para pequenas.</h3>
+        <ul><li>Plataformas caras, complexas, cobradas por profissional.</li><li>Setup que exige consultor e três semanas de configuração.</li><li>WhatsApp tratado como add-on pago — não como canal central.</li><li>Onboarding genérico. Suporte por ticket. Churn alto no MEI.</li></ul>
+      </div>
+      <div class="shift-arrow"><div class="pulse">→</div></div>
+      <div class="shift-col to">
+        <div class="h-lbl">Mercado agora</div>
+        <h3>SaaS construído na linguagem do dono — não na do CTO.</h3>
+        <ul><li>Preço por faixa de uso. Plano que cabe no caixa do MEI.</li><li>Configuração em 15 minutos. Onboarding assistido por WhatsApp.</li><li>WhatsApp como canal nativo de agendamento e lembrete.</li><li>Método antes de ferramenta. Resultado em semanas, não meses.</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Mudança de mercado</div><div class="num"><b>04</b> / 28</div></div>
+</section>
+
+<!-- 05 — POR QUE AGORA -->
+<section class="slide s05 glow-tl" data-label="Por que agora">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">PROBLEMA · 04/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Timing · Por que agora</div>
+      <h2 class="h2">Quatro forças convergiram <span class="em">em 2024–2026.</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why"><div class="yr">2024 · Sebrae</div><div class="stat">+18,5%</div><div class="lbl">Novos negócios de beleza vs. 2023.</div><div class="src">236 mil estabelecimentos abertos · 646 por dia em 2025.</div></div>
+      <div class="why"><div class="yr">2019–2024</div><div class="stat">+277%</div><div class="lbl">Crescimento do mercado de pilates e wellness.</div><div class="src">5,5 mil novos studios projetados em 2025.</div></div>
+      <div class="why"><div class="yr">10 anos</div><div class="stat">+300%</div><div class="lbl">Expansão de barbearias premium no Brasil.</div><div class="src">Estimados 200 mil estabelecimentos ativos em 2025.</div></div>
+      <div class="why"><div class="yr">2025 · IDC</div><div class="stat">+28%</div><div class="lbl">Ganho de eficiência em PMEs digitalizadas.</div><div class="src">PMEs lideram investimento em TI na AL — US$ 58,6 bi/ano.</div></div>
+    </div>
+    <div class="why-foot">
+      <div class="lblrow"><span>Cohort</span><b>Serviços recorrentes</b></div>
+      <div class="lblrow"><span>Janela</span><b>2024 — 2026</b></div>
+      <div class="lblrow"><span>Fontes</span><b>SEBRAE · IBGE · IDC · Opinion Box</b></div>
+      <div class="lblrow"><span>Leitura</span><b>Demanda + digitalização + canal pronto</b></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Por que agora</div><div class="num"><b>05</b> / 28</div></div>
+</section>
+
+<!-- 06 — TAM SAM SOM -->
+<section class="slide s06" data-label="TAM SAM SOM">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">OPORTUNIDADE · 01/03</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Oportunidade de mercado</div>
+      <h2 class="h2">Um mercado profundo,<br/>fragmentado e <span class="em">acionável.</span></h2>
+      <p class="lead" style="margin-top:var(--s-md)">O TAM responde se o problema existe em escala. O SOM responde como a FluxON ganha os primeiros 1.000 clientes — sem precisar vencer ninguém.</p>
+    </div>
+    <div>
+      <div class="market-stack">
+        <div class="market-row tam"><div class="tag">TAM</div><div class="name">Mercado total endereçável<span class="sub">Negócios locais de serviço recorrente no Brasil — beleza, estética, pet, saúde, academias.</span></div><div class="val">R$ 2,5 bi<small>~1,5 milhão de negócios ativos</small></div></div>
+        <div class="market-row sam"><div class="tag">SAM</div><div class="name">Mercado servível<span class="sub">Estética, barbearias premium e studios em capitais e regiões metropolitanas.</span></div><div class="val">R$ 300 mi<small>~200 mil estabelecimentos prioritários</small></div></div>
+        <div class="market-row som"><div class="tag">SOM</div><div class="name">Beachhead 36 meses<span class="sub">Estética + barbearia premium em São Paulo, Rio, Belo Horizonte, Curitiba.</span></div><div class="val">R$ 0,9–1,8 mi<small>/ano · 500 a 1.000 clientes pagantes</small></div></div>
+      </div>
+      <div class="market-foot">
+        <div><span class="l">Penetração alvo · 36 meses</span><span class="v">0,3–0,5% do SAM · 500 a 1.000 clientes ativos</span></div>
+        <div><span class="l">Fontes</span><span class="v">SEBRAE 2024 · IBGE CNAE 96.02 · Opinion Box 2024</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">TAM · SAM · SOM</div><div class="num"><b>06</b> / 28</div></div>
+</section>
+
+<!-- 07 — ICP -->
+<section class="slide s07" data-label="ICP">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">OPORTUNIDADE · 02/03</div></div>
+  <div class="frame">
+    <div class="icp-card">
+      <div class="badge">ICP · Cliente Ideal</div>
+      <h3>Dono operador, R$ 10k–R$ 1M/ano, 1 a 10 profissionais.</h3>
+      <p class="quote">"Tem cliente, tem movimento, tem equipe — mas a operação inteira ainda passa pelo celular dele. Trabalha mais do que quando começou."</p>
+      <div class="why-buy"><div class="why-buy-k">Por que ele compra</div><p>Dor visível, mensurável e cara. Resultado em semanas. Plano cabe no caixa. Suporte humano que entende o negócio dele.</p></div>
+    </div>
+    <div class="icp-criteria">
+      <div class="row"><div class="k">Segmento</div><div class="v">Barbearia premium, clínica de estética, studio de pilates <span class="faint">— serviços com agenda recorrente.</span></div></div>
+      <div class="row"><div class="k">Tamanho</div><div class="v">1 a 10 profissionais <span class="faint">· faturamento R$ 10k a R$ 1M/ano.</span></div></div>
+      <div class="row"><div class="k">Localização</div><div class="v">Capitais e regiões metropolitanas <span class="faint">· São Paulo, Rio, BH, Curitiba.</span></div></div>
+      <div class="row"><div class="k">Maturidade digital</div><div class="v">Usa WhatsApp, Instagram e Google Agenda <span class="faint">· nunca contratou um SaaS — ou tentou e desistiu.</span></div></div>
+      <div class="row"><div class="k">Decisor</div><div class="v">O próprio dono <span class="faint">· decide em até 7 dias, sem comitê.</span></div></div>
+      <div class="row"><div class="k">Canal de acesso</div><div class="v">Instagram direto, WhatsApp, indicação, eventos <span class="faint">· nunca CRM corporativo.</span></div></div>
+      <div class="row"><div class="k">Disposição a pagar</div><div class="v"><span class="em">R$ 79–R$ 249/mês</span> <span class="faint">· validado por pesquisa de campo.</span></div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">ICP</div><div class="num"><b>07</b> / 28</div></div>
+</section>
+
+<!-- 08 — BEACHHEAD -->
+<section class="slide s08" data-label="Segmento Inicial">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">OPORTUNIDADE · 03/03</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Segmento inicial estratégico</div>
+      <h2 class="h2">Onde a FluxON ganha primeiro — <span class="em">por desenho, não por tentativa.</span></h2>
+    </div>
+    <div class="beachhead">
+      <div class="seg-score">
+        <div class="seg-row priority"><div class="name">Barbearias premium<span class="sub">Dor alta · acesso direto · WhatsApp central · cliente recorrente mensal</span></div><div class="score">56 / 60</div><div class="bar" style="--w:93%"></div></div>
+        <div class="seg-row priority"><div class="name">Clínicas de estética<span class="sub">Procedimentos recorrentes · ticket alto · cliente vem 2–4×/mês · gap claro</span></div><div class="score">54 / 60</div><div class="bar" style="--w:90%"></div></div>
+        <div class="seg-row"><div class="name">Studios de pilates<span class="sub">Mercado em expansão · exige módulo de turmas + pacotes — Fase 2</span></div><div class="score">47 / 60</div><div class="bar" style="--w:78%"></div></div>
+        <div class="seg-row"><div class="name">Petshops<span class="sub">Menos concorrência · dor menor de agenda · oportunidade futura</span></div><div class="score">41 / 60</div><div class="bar" style="--w:68%"></div></div>
+        <div class="seg-row"><div class="name">Consultórios médicos<span class="sub">Ticket alto · compliance CFM/CFO · evitado por complexidade regulatória</span></div><div class="score">37 / 60</div><div class="bar" style="--w:62%"></div></div>
+      </div>
+      <div class="beachhead-side">
+        <div class="why-label">Critérios de pontuação</div>
+        <h3>12 critérios objetivos — dor, mercado, acesso, fit, ticket, concorrência.</h3>
+        <div class="pts">
+          <div class="pt"><div class="n">01</div><div class="t">Dor operacional intensa, mensurável, com custo visível.</div></div>
+          <div class="pt"><div class="n">02</div><div class="t">Decisor é o próprio dono — acessível por Instagram, WhatsApp, presença.</div></div>
+          <div class="pt"><div class="n">03</div><div class="t">Frequência alta (cliente volta em 7–30 dias) — gera densidade de uso.</div></div>
+          <div class="pt"><div class="n">04</div><div class="t">Faturamento e ticket compatíveis com R$ 79–R$ 249/mês.</div></div>
+          <div class="pt"><div class="n">05</div><div class="t">Concorrência percebida como cara, complexa ou de difícil setup.</div></div>
+          <div class="pt"><div class="n">06</div><div class="t">Case fácil de documentar — métricas claras: ocupação, no-show, retorno.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Beachhead</div><div class="num"><b>08</b> / 28</div></div>
+</section>
+
+<!-- 09 — CONCORRÊNCIA -->
+<section class="slide s09" data-label="Concorrência">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">COMPETIÇÃO · 01/02</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Concorrência</div>
+      <h2 class="h2">O mercado tem plataformas.<br/><span class="em">Não tem a plataforma certa para o MEI.</span></h2>
+    </div>
+    <div class="comp-scroll">
+      <div class="comp-table">
+        <div class="comp-cell header"></div>
+        <div class="comp-cell header">Trinks</div><div class="comp-cell header">Avec</div><div class="comp-cell header">Booksy</div><div class="comp-cell header">AgendaPro</div><div class="comp-cell header fluxon">FluxON</div>
+        <div class="comp-cell row-label">Foco<span class="sub">Para quem foi feito</span></div>
+        <div class="comp-cell"><span class="v">Salões e redes médias</span></div><div class="comp-cell"><span class="v">Beleza geral</span></div><div class="comp-cell"><span class="v">Barbearia (global)</span></div><div class="comp-cell"><span class="v">Clínicas (LatAm)</span></div><div class="comp-cell fluxon"><span class="v">MEI de serviço recorrente</span></div>
+        <div class="comp-cell row-label">Preço/mês<span class="sub">Plano de entrada</span></div>
+        <div class="comp-cell"><span class="v">R$ 79–199+</span></div><div class="comp-cell"><span class="v">R$ 39–99</span></div><div class="comp-cell"><span class="v">R$ 99–150 (USD)</span></div><div class="comp-cell"><span class="v">USD 29–99</span></div><div class="comp-cell fluxon"><span class="v">R$ 79–249 (fixo)</span></div>
+        <div class="comp-cell row-label">WhatsApp nativo<span class="sub">Lembrete e confirmação</span></div>
+        <div class="comp-cell"><span class="v">Módulo extra pago</span></div><div class="comp-cell"><span class="v">Parcial</span></div><div class="comp-cell"><span class="v">Limitado</span></div><div class="comp-cell"><span class="v">Não</span></div><div class="comp-cell fluxon"><span class="v">Incluído no Essencial</span></div>
+        <div class="comp-cell row-label">Cobrança<span class="sub">Modelo de pricing</span></div>
+        <div class="comp-cell"><span class="v">Por módulo</span></div><div class="comp-cell"><span class="v">Por funcionalidade</span></div><div class="comp-cell"><span class="v">Por profissional</span></div><div class="comp-cell"><span class="v">Por usuário</span></div><div class="comp-cell fluxon"><span class="v">Por faixa de uso</span></div>
+        <div class="comp-cell row-label">Onboarding<span class="sub">Como o cliente começa</span></div>
+        <div class="comp-cell"><span class="v">Tutorial + suporte por ticket</span></div><div class="comp-cell"><span class="v">Self-service</span></div><div class="comp-cell"><span class="v">Self-service</span></div><div class="comp-cell"><span class="v">Configuração própria</span></div><div class="comp-cell fluxon"><span class="v">Assistido por WhatsApp · 15 min</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Concorrência</div><div class="num"><b>09</b> / 28</div></div>
+</section>
+
+<!-- 10 — GAP DO MERCADO -->
+<section class="slide s10 glow-l" data-label="Gap dos Concorrentes">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">COMPETIÇÃO · 02/02</div></div>
+  <div class="frame">
+    <div class="map-wrap">
+      <div class="map-axis h"></div><div class="map-axis v"></div>
+      <div class="map-label top">Caro · Complexo</div><div class="map-label bot">Barato · Limitado</div>
+      <div class="map-label left">Genérico · Auto-serviço</div><div class="map-label right">Especializado · Assistido</div>
+      <div class="map-point" style="top:28%;left:68%"><div class="dot"></div><div class="lbl">Trinks</div></div>
+      <div class="map-point" style="top:36%;left:36%"><div class="dot"></div><div class="lbl">Avec</div></div>
+      <div class="map-point" style="top:24%;left:78%"><div class="dot"></div><div class="lbl">Booksy</div></div>
+      <div class="map-point" style="top:32%;left:80%"><div class="dot"></div><div class="lbl">AgendaPro</div></div>
+      <div class="map-point" style="top:76%;left:22%"><div class="dot"></div><div class="lbl">Simples Agenda</div></div>
+      <div class="map-point" style="top:86%;left:18%"><div class="dot"></div><div class="lbl">WhatsApp · papel</div></div>
+      <div class="map-point fluxon" style="top:64%;left:72%"><div class="dot"></div><div class="lbl">FluxON</div></div>
+    </div>
+    <div class="gap-side">
+      <div class="key">O gap do mercado</div>
+      <h3>Acessível, especializado e assistido — <span class="em">a posição que ninguém ocupa.</span></h3>
+      <p class="body">As plataformas dominantes resolveram o mercado de cima — redes, franquias, salões grandes. O MEI ficou com o WhatsApp. O quadrante inferior direito está aberto: preço de pequeno, com profundidade de grande.</p>
+      <div class="gap-list">
+        <div class="gap-item"><div class="n">01</div><div class="t">Preço fixo por faixa de uso — não por profissional, não por módulo, não por upsell.</div></div>
+        <div class="gap-item"><div class="n">02</div><div class="t">Especialização por nicho (estética, barbearia, pilates) — não SaaS horizontal genérico.</div></div>
+        <div class="gap-item"><div class="n">03</div><div class="t">Onboarding humano assistido em 15 minutos — não tutorial nem central de ajuda.</div></div>
+        <div class="gap-item"><div class="n">04</div><div class="t">Método antes de ferramenta — a FluxON organiza a operação, depois liga o sistema.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">O Gap</div><div class="num"><b>10</b> / 28</div></div>
+</section>
+
+<!-- 11 — A SOLUÇÃO -->
+<section class="slide s11 glow-c" data-label="A Solução">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">SOLUÇÃO · 01/05</div></div>
+  <div class="frame">
+    <div class="label-pill"><span class="dot"></span> A solução FluxON</div>
+    <h2 class="statement">A camada de organização operacional<br/>para negócios locais de serviço — <span class="em">começando pela agenda.</span></h2>
+    <div class="triad">
+      <div class="t"><div class="k">Organize</div><div class="v">Antes da ferramenta, o processo. Cada operação entra na FluxON com a agenda já estruturada — não improvisada no WhatsApp.</div></div>
+      <div class="t"><div class="k">Automatize</div><div class="v">Lembretes, confirmações, link público e fluxo de cliente rodando sozinhos. O dono sai do centro da operação.</div></div>
+      <div class="t"><div class="k">Cresça</div><div class="v">Com dados, recorrência e previsibilidade, o negócio passa a crescer pela base — não pela exaustão do fundador.</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Solução</div><div class="num"><b>11</b> / 28</div></div>
+</section>
+
+<!-- 12 — PRODUTO -->
+<section class="slide s12" data-label="Plataforma">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">SOLUÇÃO · 02/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Produto · Plataforma de Agendamento</div>
+      <h2 class="h2">Um produto. <span class="em">Uma operação inteira</span> rodando.</h2>
+    </div>
+    <div class="product">
+      <div class="modules">
+        <div class="module-tile"><div class="n">01</div><div class="t">Agenda visual</div><div class="d">Calendário por profissional, dia e semana. Visão única da operação.</div></div>
+        <div class="module-tile"><div class="n">02</div><div class="t">Link público</div><div class="d">Cliente agenda sozinho, 24/7. Cai direto na agenda do negócio.</div></div>
+        <div class="module-tile"><div class="n">03</div><div class="t">Lembretes WhatsApp</div><div class="d">Confirmação automática. No-show cai. Slot recuperado.</div></div>
+        <div class="module-tile"><div class="n">04</div><div class="t">Histórico de cliente</div><div class="d">Memória do negócio. Quem voltou, quem sumiu, próximo agendamento.</div></div>
+        <div class="module-tile"><div class="n">05</div><div class="t">Equipe e comissão</div><div class="d">Horário individual, controle de comissão e bloqueio por profissional.</div></div>
+        <div class="module-tile"><div class="n">06</div><div class="t">Painel de gestão</div><div class="d">Ocupação, no-show, receita do mês. O dono entende em dois minutos.</div></div>
+      </div>
+      <div class="mock">
+        <div class="mock-chrome"><div class="dots"><span></span><span></span><span></span></div><div>fluxon.app/dashboard</div></div>
+        <div class="mock-body">
+          <div class="mock-head">
+            <div class="mock-title">Agenda da semana</div>
+            <div class="mock-kpis">
+              <div class="mock-kpi">Ocupação<b>87%</b></div>
+              <div class="mock-kpi">No-show<b>4%</b></div>
+              <div class="mock-kpi">Receita<b>R$ 18.4k</b></div>
+            </div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-col"><div class="mock-evt"></div><div class="mock-evt"></div><div class="mock-evt alt"></div><div class="mock-evt"></div></div>
+            <div class="mock-col"><div class="mock-evt alt"></div><div class="mock-evt"></div><div class="mock-evt"></div><div class="mock-evt"></div><div class="mock-evt alt"></div></div>
+            <div class="mock-col"><div class="mock-evt"></div><div class="mock-evt"></div><div class="mock-evt alt"></div><div class="mock-evt"></div></div>
+            <div class="mock-col"><div class="mock-evt"></div><div class="mock-evt alt"></div><div class="mock-evt"></div><div class="mock-evt"></div><div class="mock-evt"></div></div>
+            <div class="mock-col"><div class="mock-evt alt"></div><div class="mock-evt"></div><div class="mock-evt"></div><div class="mock-evt"></div></div>
+            <div class="mock-col"><div class="mock-evt"></div><div class="mock-evt"></div><div class="mock-evt"></div><div class="mock-evt alt"></div></div>
+            <div class="mock-col"><div class="mock-evt"></div><div class="mock-evt alt"></div><div class="mock-evt"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Plataforma</div><div class="num"><b>12</b> / 28</div></div>
+</section>
+
+<!-- 13 — COMO FUNCIONA -->
+<section class="slide s13" data-label="Como funciona">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">SOLUÇÃO · 03/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Como funciona</div>
+      <h2 class="h2">Três passos. <span class="em">Quinze minutos.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="node">01</div><div class="lbl">Configuração assistida</div><h4>Onboarding em 15 minutos por WhatsApp.</h4><p>O cliente cadastra negócio, serviços, profissionais e horários junto com um consultor da FluxON. Sai com a operação pronta para receber agendamento.</p></div>
+      <div class="step"><div class="node">02</div><div class="lbl">Operação automatizada</div><h4>O cliente final agenda sozinho.</h4><p>Link público publicado em Instagram, Google e WhatsApp. Lembretes automáticos confirmam o horário 24h antes — sem ninguém da equipe responder mensagem.</p></div>
+      <div class="step"><div class="node">03</div><div class="lbl">Crescimento por dado</div><h4>O dono vê o negócio em tempo real.</h4><p>Painel mostra ocupação, no-show, retorno e receita. Decisões deixam de depender de intuição — passam a vir de dados que a operação gera todo dia.</p></div>
+    </div>
+    <div class="steps-foot">
+      <div class="item"><div class="k">Tempo até ativação</div><div class="v">15 min · onboarding assistido por WhatsApp</div></div>
+      <div class="item"><div class="k">Suporte humano</div><div class="v">Resposta no mesmo dia, no canal que o dono já usa</div></div>
+      <div class="item"><div class="k">Resultado em semanas</div><div class="v">Redução média de 40% em no-show após 30 dias</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Como funciona</div><div class="num"><b>13</b> / 28</div></div>
+</section>
+
+<!-- 14 — DIFERENCIAIS -->
+<section class="slide s14" data-label="Diferenciais">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">SOLUÇÃO · 04/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Diferenciais competitivos</div>
+      <h2 class="h2">Seis decisões de produto<br/>que <span class="em">os concorrentes não vão copiar.</span></h2>
+    </div>
+    <div class="diff-wrap">
+      <div class="diff-grid">
+        <div class="diff-card"><div class="idx">01 · Simplicidade radical</div><h4>Configura em 15 minutos.</h4><p>O MEI não precisa de 130 relatórios. Precisa saber quem vem hoje, quem sumiu e quanto entrou. Tudo o que não atende a esse cliente foi cortado.</p><div class="vs"><b>Vs.</b> setup de 3 semanas com consultor terceirizado.</div></div>
+        <div class="diff-card"><div class="idx">02 · WhatsApp nativo</div><h4>O canal que o cliente já usa.</h4><p>Lembrete, confirmação, remarcação e suporte — tudo no WhatsApp, incluído no plano Essencial. Não é módulo, não é add-on, não é cobrança extra.</p><div class="vs"><b>Vs.</b> WhatsApp como upsell pago em Trinks e similares.</div></div>
+        <div class="diff-card"><div class="idx">03 · Preço por faixa</div><h4>Não pagamos por profissional.</h4><p>Plano fixo por uso — o negócio cresce sem multiplicar a fatura. Remove o atrito #1 identificado na adesão a Booksy e Trinks.</p><div class="vs"><b>Vs.</b> cobrança por colaborador que penaliza crescimento.</div></div>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-card"><div class="idx">04 · Suporte humano</div><h4>Resposta de gente. No mesmo dia.</h4><p>Onboarding por WhatsApp, suporte por WhatsApp, consultoria por WhatsApp. Custa pouco em volume baixo. Vira diferencial percebido enorme.</p><div class="vs"><b>Vs.</b> ticket genérico ou base de conhecimento.</div></div>
+        <div class="diff-card"><div class="idx">05 · Verticalização por nicho</div><h4>Estética não é barbearia.</h4><p>Fluxos, campos e métricas adaptados por segmento — sem desenvolvimento sob medida para cada cliente. Profundidade que SaaS horizontal não entrega.</p><div class="vs"><b>Vs.</b> plataformas genéricas adaptadas para tudo.</div></div>
+        <div class="diff-card"><div class="idx">06 · Método antes de ferramenta</div><h4>Organizamos antes de ligar.</h4><p>A FluxON não entrega software. Entrega operação estruturada — software é a camada onde ela vive. Esse posicionamento permite expansão para novas plataformas.</p><div class="vs"><b>Vs.</b> "se vira, é simples de usar".</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Diferenciais</div><div class="num"><b>14</b> / 28</div></div>
+</section>
+
+<!-- 15 — MOAT -->
+<section class="slide s15" data-label="Moat">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">SOLUÇÃO · 05/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Moat estratégico</div>
+      <h2 class="h2">A defesa não é uma feature.<br/><span class="em">São quatro camadas que se acumulam.</span></h2>
+      <p class="lead" style="margin-top:var(--s-md)">Cada camada custa mais para o concorrente do que custou para a FluxON — porque foi construída no caminho, não comprada no final.</p>
+    </div>
+    <div class="moat-stack">
+      <div class="moat-layer deep"><div class="lvl">L1 · Dados</div><div class="content"><h4>Base operacional por nicho — não replicável sem clientes.</h4><p>Cada agendamento, cada no-show, cada padrão de retorno alimenta IA preditiva por segmento. Quem chega depois precisa pagar a fila de 18 meses de dados.</p></div></div>
+      <div class="moat-layer deep"><div class="lvl">L2 · Método</div><div class="content"><h4>Metodologia própria de estruturação operacional.</h4><p>Seis etapas — do Raio-X ao Painel de Controle — embarcadas no onboarding. A operação do cliente passa a depender da FluxON, não só do software.</p></div></div>
+      <div class="moat-layer"><div class="lvl">L3 · Custo de troca</div><div class="content"><h4>Cliente, histórico, agenda, equipe — tudo dentro.</h4><p>Sair da FluxON é desmontar 12 meses de operação. Suporte humano e configuração assistida elevam ainda mais o switching cost percebido.</p></div></div>
+      <div class="moat-layer"><div class="lvl">L4 · Marca de nicho</div><div class="content"><h4>Conteúdo na linguagem do dono — não do CTO.</h4><p>Instagram, eventos (Feira Start, FeCEAP) e indicação criam autoridade no segmento. Para o MEI, FluxON vira o nome que ele lembra antes da feature que ele precisa.</p></div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Moat</div><div class="num"><b>15</b> / 28</div></div>
+</section>
+
+<!-- 16 — MODELO -->
+<section class="slide s16" data-label="Modelo de Negócio">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">NEGÓCIO · 01/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Modelo de negócio</div>
+      <h2 class="h2">SaaS recorrente como motor.<br/><span class="em">Sob demanda</span> como aprendizado.</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar primary">
+        <div class="badge">Produto principal</div>
+        <h3>Plataforma SaaS</h3>
+        <div class="role-pill">Receita recorrente — MRR</div>
+        <p class="lead">Assinatura mensal. Mesmo produto para qualquer negócio com agenda recorrente. Construído uma vez, entregue para todos — escala sem custo marginal.</p>
+        <ul><li>3 planos: Essencial, Profissional, Negócio.</li><li>Receita previsível, churn baixo, expansão por upsell por nicho.</li><li>Margem bruta SaaS típica · 75–85%.</li><li>Motor de crescimento, valuation e tese de venture.</li></ul>
+        <div class="foot">→ 80% da receita projetada no Ano 3.</div>
+      </div>
+      <div class="pillar secondary">
+        <div class="badge">Complemento</div>
+        <h3>Software sob demanda</h3>
+        <div class="role-pill">Caixa · Cases · Aprendizado</div>
+        <p class="lead">Projetos personalizados para clientes ativos da plataforma. Gera caixa no curto prazo e alimenta o roadmap com necessidades reais.</p>
+        <ul><li>Tíquete R$ 5k–R$ 30k por projeto.</li><li>Máximo 2 projetos simultâneos.</li><li>Só para clientes já assinantes.</li><li>Funcionalidade que repete em 3+ clientes vira módulo da plataforma.</li></ul>
+        <div class="foot">→ 20% da receita projetada no Ano 3.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Modelo</div><div class="num"><b>16</b> / 28</div></div>
+</section>
+
+<!-- 17 — PRICING -->
+<section class="slide s17" data-label="Pricing">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">NEGÓCIO · 02/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Pricing · Ticket médio</div>
+      <h2 class="h2">Preço fixo por faixa. <span class="em">Sem upsell, sem surpresa.</span></h2>
+    </div>
+    <div class="plans">
+      <div class="plan"><div class="nm">Essencial</div><div class="price"><span class="v">R$ 79</span><span class="u">/mês</span></div><div class="for">Autônomo ou negócio com 1 profissional começando a organizar.</div><ul><li>Agenda visual e cadastro de clientes</li><li>Link público de agendamento</li><li>Lembretes automáticos via WhatsApp</li><li>Painel básico · histórico de cliente</li><li>Suporte por e-mail e WhatsApp</li></ul></div>
+      <div class="plan featured"><div class="badge-feat">★ Ticket médio</div><div class="nm">Profissional</div><div class="price"><span class="v">R$ 149</span><span class="u">/mês</span></div><div class="for">Negócio em crescimento com 2 a 10 profissionais — sweet spot do ICP.</div><ul><li>Tudo do Essencial</li><li>Múltiplos profissionais sem custo por usuário</li><li>Comissões automáticas e relatórios</li><li>Gestão de fila e widget Instagram</li><li>Suporte prioritário no WhatsApp</li></ul></div>
+      <div class="plan"><div class="nm">Negócio</div><div class="price"><span class="v">R$ 249</span><span class="u">/mês</span></div><div class="for">Negócio consolidado com até 15 profissionais e múltiplas agendas.</div><ul><li>Tudo do Profissional</li><li>Permissões avançadas · multiagenda</li><li>Integração de pagamento (Pix, cartão)</li><li>Campanhas de marketing e fidelidade</li><li>Onboarding dedicado · API</li></ul></div>
+    </div>
+    <div class="pricing-foot">
+      <div class="item"><div class="k">Ticket médio (ARPU)</div><div class="v">R$ 149/mês · LTV de 24 meses = R$ 3.576 por cliente.</div></div>
+      <div class="item"><div class="k">Early adopter</div><div class="v">25% off vitalício para os primeiros 100 clientes · em troca de feedback e case.</div></div>
+      <div class="item"><div class="k">Implantação</div><div class="v">R$ 150–800 opcional · onboarding intensivo, configuração e treinamento.</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Pricing</div><div class="num"><b>17</b> / 28</div></div>
+</section>
+
+<!-- 18 — UNIT ECONOMICS -->
+<section class="slide s18 glow-r" data-label="Unit Economics">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">NEGÓCIO · 03/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Unit economics · Lógica SaaS</div>
+      <h2 class="h2">A matemática do <span class="em">cliente recorrente.</span></h2>
+    </div>
+    <div class="ue-grid">
+      <div class="ue-stack">
+        <div class="ue-row"><div class="left"><div class="k">ARPU</div><div class="t">Receita média por cliente</div><div class="d">Mix ponderado dos três planos · ARPU alvo Ano 2.</div></div><div class="num">R$ 149</div></div>
+        <div class="ue-row"><div class="left"><div class="k">Vida útil</div><div class="t">Tempo médio de retenção</div><div class="d">Meta churn &lt; 5%/mês · 24 meses de vida útil média.</div></div><div class="num">24 meses</div></div>
+        <div class="ue-row highlight"><div class="left"><div class="k">LTV</div><div class="t">Lifetime value por cliente</div><div class="d">ARPU × vida útil. Margem bruta SaaS aplicada: ~R$ 2.700 contribuição.</div></div><div class="num">R$ 3.576</div></div>
+        <div class="ue-row"><div class="left"><div class="k">CAC alvo</div><div class="t">Custo de aquisição</div><div class="d">Ano 1 baseado em conteúdo + evento + indicação. Pago entra após validação.</div></div><div class="num">R$ 500</div></div>
+        <div class="ue-row highlight"><div class="left"><div class="k">LTV / CAC</div><div class="t">Saúde do modelo</div><div class="d">Acima de 3 é saudável. Acima de 5 é VC-grade.</div></div><div class="num">~7x</div></div>
+      </div>
+      <div class="ue-narrative">
+        <div class="label">A tese da recorrência</div>
+        <h4>O cliente que entra hoje paga a aquisição dos próximos cinco.</h4>
+        <p>SaaS B2B vence quando o LTV cobre o CAC com folga. A FluxON parte com CAC baixíssimo — orgânico, conteúdo, indicação, eventos. À medida que tráfego pago entra, o teto sobe sem comprometer a equação.</p>
+        <div class="logic">
+          <div class="row"><div class="l">Payback de CAC</div><div class="r">~4 meses</div></div>
+          <div class="row"><div class="l">Margem bruta SaaS</div><div class="r">75–85%</div></div>
+          <div class="row"><div class="l">Churn meta · Ano 1</div><div class="r">&lt; 5% / mês</div></div>
+          <div class="row"><div class="l">Net Revenue Retention alvo</div><div class="r">&gt; 105%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Unit economics</div><div class="num"><b>18</b> / 28</div></div>
+</section>
+
+<!-- 19 — GTM -->
+<section class="slide s19" data-label="Go-to-Market">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">NEGÓCIO · 04/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Go-to-market · Aquisição</div>
+      <h2 class="h2">Cinco canais. Custo de aquisição baixo <span class="em">no Ano 1.</span></h2>
+    </div>
+    <div class="gtm-grid">
+      <div class="funnel">
+        <div class="funnel-row featured"><div class="n">CANAL 01</div><div class="t">Eventos de nicho<span class="sub">Feira Start (junho) · FeCEAP (outubro) · Estetika</span></div><div class="badge">Lançamento</div></div>
+        <div class="funnel-row featured"><div class="n">CANAL 02</div><div class="t">Conteúdo e autoridade<span class="sub">Instagram · Reels · carrosséis de dor real do dono</span></div><div class="badge">Topo de funil</div></div>
+        <div class="funnel-row"><div class="n">CANAL 03</div><div class="t">Outbound qualificado<span class="sub">Prospecção 1:1 via DM Instagram e WhatsApp</span></div><div class="badge">Meio · CEO</div></div>
+        <div class="funnel-row"><div class="n">CANAL 04</div><div class="t">Indicação e cases<span class="sub">Cada early adopter como porta — programa formal</span></div><div class="badge">Conversão</div></div>
+        <div class="funnel-row"><div class="n">CANAL 05</div><div class="t">Parcerias estratégicas<span class="sub">Contadores · consultores · agências de marketing local</span></div><div class="badge">Distribuição</div></div>
+      </div>
+      <div class="gtm-side">
+        <div class="label">Lógica de execução</div>
+        <h3>Eventos abrem o funil. Conteúdo escala o topo. Indicação fecha o ciclo.</h3>
+        <div class="keypoints">
+          <div class="kp"><div class="ico">→</div><div class="t">Diagnóstico gratuito como porta de entrada — qualifica e demonstra competência antes da venda.</div></div>
+          <div class="kp"><div class="ico">→</div><div class="t">Onboarding assistido como diferencial — cliente sente que comprou um parceiro, não um SaaS.</div></div>
+          <div class="kp"><div class="ico">→</div><div class="t">Trial de 30 dias sem cartão · early adopter com 25% off · primeiros 100 clientes.</div></div>
+          <div class="kp"><div class="ico">→</div><div class="t">Pago entra só após validação · meta CAC orgânico R$ 100–R$ 300 nos primeiros 6 meses.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">GTM</div><div class="num"><b>19</b> / 28</div></div>
+</section>
+
+<!-- 20 — EXPANSÃO -->
+<section class="slide s20" data-label="Estratégia de Expansão">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">NEGÓCIO · 05/05</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Estratégia de expansão</div>
+      <h2 class="h2">Vertical antes de horizontal.<br/><span class="em">Profundidade antes de geografia.</span></h2>
+    </div>
+    <div class="expansion">
+      <div class="exp-stage now"><div class="mark">Estamos aqui</div><div class="node"></div><div class="ph">Fase 1 · Beachhead</div><div class="yr">2026</div><h4>Estética + barbearia premium</h4><p>Capitais e regiões metropolitanas. ICP único. Onboarding 100% assistido. 100 clientes ativos como linha de base.</p></div>
+      <div class="exp-stage next"><div class="node"></div><div class="ph">Fase 2 · Vertical</div><div class="yr">2027</div><h4>Studios de pilates + wellness</h4><p>Mesma plataforma, módulo de turmas e pacotes. Mercado em alta velocidade — 5,5k novos studios/ano. Expansão por similaridade operacional.</p></div>
+      <div class="exp-stage"><div class="node"></div><div class="ph">Fase 3 · Plataforma 2</div><div class="yr">2028</div><h4>Segunda plataforma de nicho</h4><p>Novo problema operacional identificado nos dados dos primeiros 1.000 clientes. Construída uma vez, vendida em assinatura.</p></div>
+      <div class="exp-stage"><div class="node"></div><div class="ph">Fase 4 · Ecossistema</div><div class="yr">2029+</div><h4>Camada operacional do local</h4><p>Múltiplas plataformas em diferentes nichos. API pública. Expansão para outros países de língua portuguesa.</p></div>
+    </div>
+    <div class="exp-foot">
+      <div class="col"><div class="k">Princípio</div><div class="v">Profundidade por nicho antes de geografia.</div></div>
+      <div class="col"><div class="k">Gatilho de fase</div><div class="v">Métricas de churn e ocupação — não calendário.</div></div>
+      <div class="col"><div class="k">Custo marginal</div><div class="v">Cada plataforma reusa base, time e marca.</div></div>
+      <div class="col"><div class="k">Defesa acumulada</div><div class="v">Dados por nicho viram moat composto.</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Expansão</div><div class="num"><b>20</b> / 28</div></div>
+</section>
+
+<!-- 21 — PESQUISA -->
+<section class="slide s21" data-label="Pesquisa de Campo">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">VALIDAÇÃO · 01/02</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Pesquisa de campo</div>
+      <h2 class="h2">A tese não nasceu em planilha.<br/><span class="em">Nasceu em 30 entrevistas.</span></h2>
+    </div>
+    <div class="research-grid">
+      <div class="research-stats">
+        <div class="tile"><div class="k">Entrevistas</div><div class="big blue">30+</div><div class="d">Donos de barbearia, estética e studio em São Paulo e região.</div></div>
+        <div class="tile"><div class="k">Confirmaram a dor</div><div class="big">87%</div><div class="d">Sem ser perguntados — descreveram a desordem antes do produto.</div></div>
+        <div class="tile"><div class="k">Pagariam pela solução</div><div class="big">63%</div><div class="d">A partir de R$ 79/mês · sem demonstração formal de produto.</div></div>
+      </div>
+      <div class="research-synth">
+        <div class="research-synth-label">Síntese de campo</div>
+        <h4>A dor não foi induzida — emergiu sozinha.</h4>
+        <p>Em 26 das 30 entrevistas, o entrevistado descreveu a desordem operacional antes de qualquer pergunta direta sobre ferramenta. A dor é específica (agenda, no-show, retorno) e o cliente já calcula o ROI antes do pitch — o que reduz o custo de venda e encurta o ciclo de decisão.</p>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Pesquisa</div><div class="num"><b>21</b> / 28</div></div>
+</section>
+
+<!-- 22 — INSIGHTS -->
+<section class="slide s22" data-label="Insights de Campo">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">VALIDAÇÃO · 02/02</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Insights reais</div>
+      <h2 class="h2">Três frases que <span class="em">construíram o produto.</span></h2>
+    </div>
+    <div class="insights">
+      <div class="insight"><div class="tag">Insight 01 · Dor</div><blockquote class="quote">"Eu fico até meia-noite respondendo mensagem de horário. Não tem domingo, não tem feriado. Cansei."</blockquote><p class="interp">A dor não é falta de sistema — é falta de respiro. O argumento de venda da FluxON é tempo de volta, não feature.</p><div class="source">Barbeiro · Tatuapé · 5 anos de operação</div></div>
+      <div class="insight"><div class="tag">Insight 02 · Resistência</div><blockquote class="quote">"Já tentei dois sistemas. Voltei pro caderno. Era complicado demais e eu não tinha tempo de aprender."</blockquote><p class="interp">O concorrente não é o Trinks. É o caderno. Quem não simplifica radicalmente perde para a inércia.</p><div class="source">Esteticista · Pinheiros · sala própria há 3 anos</div></div>
+      <div class="insight"><div class="tag">Insight 03 · Disposição</div><blockquote class="quote">"Se resolver de verdade, R$ 100 por mês é barato. Eu perco isso num dia ruim de faltas."</blockquote><p class="interp">O cliente não paga por feature. Paga por dor resolvida medida em R$. O case comercial é matemático.</p><div class="source">Dona de salão · Vila Olímpia · 4 colaboradoras</div></div>
+    </div>
+    <div class="ins-foot">
+      <div class="item"><div class="k">Amostra</div><div class="v">30 entrevistas qualitativas · São Paulo e região</div></div>
+      <div class="item"><div class="k">Roteiro</div><div class="v">Sem mencionar produto antes da dor — para isolar viés</div></div>
+      <div class="item"><div class="k">Leitura central</div><div class="v">A dor existe, é cara e o cliente já calcula o ROI sozinho</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Insights</div><div class="num"><b>22</b> / 28</div></div>
+</section>
+
+<!-- 23 — ROADMAP -->
+<section class="slide s24" data-label="Roadmap">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">FUTURO · 01/04</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Roadmap · 4 fases</div>
+      <h2 class="h2">Fases ativadas por métrica — <span class="em">não por calendário.</span></h2>
+    </div>
+    <div class="roadmap">
+      <div class="rphase active"><div class="now">Agora</div><div class="node"></div><div class="ph">Fase 1 · MVP</div><div class="horizon">0 — 6 meses</div><h4>Construção e validação</h4><ul><li>MVP com 12 funcionalidades core</li><li>5 clientes pagantes em 30 dias</li><li>Ativação &gt; 60% · ajuste de onboarding</li><li>Feira Start como lançamento público</li></ul></div>
+      <div class="rphase"><div class="node"></div><div class="ph">Fase 2 · Crescimento</div><div class="horizon">6 — 18 meses</div><h4>Adição de valor</h4><ul><li>Pagamentos (Pix, cartão), gestão de fila</li><li>Widget Instagram/Facebook</li><li>Expansão para studios de pilates</li><li>100 clientes ativos · MRR consistente</li></ul></div>
+      <div class="rphase"><div class="node"></div><div class="ph">Fase 3 · Ecossistema</div><div class="horizon">18 — 36 meses</div><h4>Verticalização</h4><ul><li>Módulos verticais por nicho</li><li>IA preditiva · cancelamento e horário</li><li>Campanhas, fidelidade, portal do colaborador</li><li>Expansão controlada de nicho</li></ul></div>
+      <div class="rphase"><div class="node"></div><div class="ph">Fase 4 · Escala</div><div class="horizon">36+ meses</div><h4>Plataforma de plataformas</h4><ul><li>Segunda plataforma de nicho lançada</li><li>API pública · ecossistema de parceiros</li><li>Avaliação de marketplace integrado</li><li>Expansão geográfica · língua portuguesa</li></ul></div>
+    </div>
+    <div class="roadmap-foot">
+      <div class="rf-item"><div class="k">Gatilho Fase 2</div><div class="v">25 clientes pagantes + ativação ≥ 60%</div></div>
+      <div class="rf-item"><div class="k">Gatilho Fase 3</div><div class="v">100 clientes + churn &lt; 5%/mês</div></div>
+      <div class="rf-item"><div class="k">Gatilho Fase 4</div><div class="v">MRR sustentável · base ≥ 500 clientes</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Roadmap</div><div class="num"><b>23</b> / 28</div></div>
+</section>
+
+<!-- 24 — PROJEÇÕES -->
+<section class="slide s25" data-label="Projeções">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">FUTURO · 02/04</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Projeções · 3 anos</div>
+      <h2 class="h2">Premissas conservadoras.<br/><span class="em">Composição agressiva.</span></h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-scroll">
+        <div class="proj-table">
+          <div class="row header"><div class="cell">Indicador</div><div class="cell">Ano 1</div><div class="cell">Ano 2</div><div class="cell">Ano 3</div></div>
+          <div class="row"><div class="cell"><div class="label">Clientes ativos<span class="sub">Base assinante</span></div></div><div class="cell"><div class="val">20<span class="sub">Validação</span></div></div><div class="cell"><div class="val">150<span class="sub">+7,5×</span></div></div><div class="cell"><div class="val">600<span class="sub">+4×</span></div></div></div>
+          <div class="row featured"><div class="cell"><div class="label">MRR<span class="sub">Receita recorrente mensal</span></div></div><div class="cell"><div class="val">R$ 3 k<span class="sub">Saída</span></div></div><div class="cell"><div class="val">R$ 22 k<span class="sub">7,3× YoY</span></div></div><div class="cell"><div class="val">R$ 90 k<span class="sub">4,1× YoY</span></div></div></div>
+          <div class="row"><div class="cell"><div class="label">ARR<span class="sub">Annualized run-rate</span></div></div><div class="cell"><div class="val">R$ 36 k</div></div><div class="cell"><div class="val">R$ 270 k</div></div><div class="cell"><div class="val">R$ 1,08 M</div></div></div>
+          <div class="row"><div class="cell"><div class="label">Sob demanda<span class="sub">Receita complementar</span></div></div><div class="cell"><div class="val">R$ 30 k</div></div><div class="cell"><div class="val">R$ 80 k</div></div><div class="cell"><div class="val">R$ 200 k</div></div></div>
+          <div class="row"><div class="cell"><div class="label">Time<span class="sub">Headcount</span></div></div><div class="cell"><div class="val">5</div></div><div class="cell"><div class="val">7–8</div></div><div class="cell"><div class="val">12–15</div></div></div>
+        </div>
+      </div>
+      <div class="proj-side">
+        <div class="assumptions">
+          <div class="label">Premissas-chave</div>
+          <h4>O que precisa ser verdade.</h4>
+          <ul><li>ARPU médio entre R$ 129 e R$ 149 com mix Profissional dominante.</li><li>Churn mensal abaixo de 5% após o sexto mês.</li><li>CAC orgânico no Ano 1 · pago entra com LTV/CAC ≥ 4.</li><li>Margem bruta SaaS de 75–85% após Ano 1.</li></ul>
+        </div>
+        <div class="assumptions">
+          <div class="label">Mix de receita · Ano 3</div>
+          <h4>80% SaaS recorrente · 20% sob demanda.</h4>
+          <p>A linha sob demanda nunca passa de 20% — proteção contra a tentação de virar agência. O foco continua sendo MRR.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Projeções</div><div class="num"><b>24</b> / 28</div></div>
+</section>
+
+<!-- 25 — VISÃO LP -->
+<section class="slide s26 grid-bg glow-br" data-label="Visão de Longo Prazo">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">FUTURO · 03/04</div></div>
+  <div class="frame">
+    <div class="eyebrow">Visão de longo prazo</div>
+    <p class="vision">A FluxON quer se tornar a <span class="em">camada operacional padrão</span> do negócio local no Brasil — começando pela agenda, terminando em um ecossistema de plataformas de nicho com a mesma promessa: <span class="em">organizar antes de escalar.</span></p>
+    <div class="platforms">
+      <div class="platform now"><div class="n">Plataforma 01</div><h4>Agendamento</h4><p>Atual · MVP em construção · estética e barbearia premium</p></div>
+      <div class="platform"><div class="n">Plataforma 02</div><h4>Financeiro local</h4><p>2028 · fluxo de caixa, comissão e pagamento por nicho</p></div>
+      <div class="platform"><div class="n">Plataforma 03</div><h4>CRM operacional</h4><p>2029 · ciclo de cliente, retorno e reativação</p></div>
+      <div class="platform"><div class="n">Plataforma 04+</div><h4>Equipe e estoque</h4><p>Definido por dado · próximo problema operacional em escala</p></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Visão</div><div class="num"><b>25</b> / 28</div></div>
+</section>
+
+<!-- 26 — TIME -->
+<section class="slide s27" data-label="Time">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">FUTURO · 04/04</div></div>
+  <div class="frame">
+    <div>
+      <div class="eyebrow">Time fundador</div>
+      <h2 class="h2">Cinco fundadores. Áreas integradas. <span class="em">Zero camadas intermediárias.</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="member"><div class="photo"><img src="equipe/FotoPablo.PNG" alt="Pablo Ferreira" /></div><div class="info"><div class="name">Pablo Ferreira</div><div class="role">Front-End Lead</div></div></div>
+      <div class="member"><div class="photo"><img src="equipe/FotoPedro.PNG" alt="Pedro Andrade" /></div><div class="info"><div class="name">Pedro Andrade</div><div class="role">CMO</div></div></div>
+      <div class="member"><div class="photo"><img src="equipe/FotoJohn.PNG" alt="John Kevin" /></div><div class="info"><div class="name">John Kevin</div><div class="role">CEO</div></div></div>
+      <div class="member"><div class="photo"><img src="equipe/FotoLucas.PNG" alt="Lucas Pires" /></div><div class="info"><div class="name">Lucas Pires</div><div class="role">CTO</div></div></div>
+      <div class="member"><div class="photo"><img src="equipe/FotoGui.PNG" alt="Guilherme Batista" /></div><div class="info"><div class="name">Guilherme Batista</div><div class="role">COO</div></div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Time</div><div class="num"><b>26</b> / 28</div></div>
+</section>
+
+<!-- 27 — ASK -->
+<section class="slide s28" data-label="O que buscamos">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">ASK</div></div>
+  <div class="frame">
+    <div class="ask-head">
+      <div>
+        <div class="eyebrow">O que buscamos agora</div>
+        <h2 class="h2">Antes do capital,<br/><span class="em">o caminho.</span></h2>
+      </div>
+      <p class="lead-text">Nesta fase, o valor real vem de quem nos ajuda a enxergar melhor o problema — não de promessas de escala. Buscamos <span class="em">profundidade</span>, não volume.</p>
+    </div>
+    <div class="ask-list">
+      <div class="ask"><span class="n">01 · Visão</span><span class="t">Feedback estratégico</span><span class="d">Quem questiona com profundidade e nos faz pensar melhor sobre tese, produto e nicho.</span></div>
+      <div class="ask"><span class="n">02 · Acesso</span><span class="t">Conexões certas</span><span class="d">Pessoas que abrem portas para founders, operadores e gestores de PME do setor.</span></div>
+      <div class="ask"><span class="n">03 · Campo</span><span class="t">Pilotos reais</span><span class="d">Operações dispostas a testar e gerar aprendizado de uso real nas próximas 12 semanas.</span></div>
+      <div class="ask"><span class="n">04 · Alianças</span><span class="t">Parceiros de tese</span><span class="d">Pessoas e marcas alinhadas com a forma como pensamos operação local — não apenas dinheiro.</span></div>
+    </div>
+    <div class="ask-foot">
+      <div class="item"><div class="k">Janela</div><div class="v">Próximas 12 semanas · após Feira Start</div></div>
+      <div class="item"><div class="k">O que oferecemos</div><div class="v">Visibilidade total · pesquisa, números e roadmap em aberto</div></div>
+      <div class="item"><div class="k">Como conversar</div><div class="v">Diagnóstico inicial gratuito · 45 min · WhatsApp ou call</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">O que buscamos</div><div class="num"><b>27</b> / 28</div></div>
+</section>
+
+<!-- 28 — ENCERRAMENTO -->
+<section class="slide s29 grid-bg glow-c" data-label="Encerramento">
+  <div class="chrome top"><div><span class="dot"></span><span class="brand">FluxON</span></div><div class="num">OBRIGADO</div></div>
+  <div class="frame">
+    <div class="hero">
+      <div class="eyebrow">Vamos conversar?</div>
+      <h1 class="wordmark">Flux<span class="on">ON</span></h1>
+      <div class="slogan-foot">Organize. Automatize. <span>Cresça.</span></div>
+      <p class="final">"Negócios não quebram por falta de esforço. Quebram por falta de organização."</p>
+    </div>
+    <div class="cta-strip">
+      <div class="cta-line"><span class="cta-dot"></span><span class="cta-text">Aberto para feedback, conexões estratégicas e pilotos.</span></div>
+    </div>
+    <div class="contacts">
+      <div class="contact"><div class="lbl">Contato</div><a class="ph" href="mailto:fluxon.office@gmail.com">fluxon.office@gmail.com</a></div>
+      <div class="contact"><div class="lbl">Redes sociais</div><div class="ph">@fluxon.br</div></div>
+    </div>
+  </div>
+  <div class="chrome bot"><div class="section">Obrigado</div><div class="num"><b>28</b> / 28</div></div>
+</section>
+
+</div></main>
+
+<script>
+(function(){
+  'use strict';
+  var slides=document.querySelectorAll('.slide'),total=slides.length,current=0;
+  var totEl=document.getElementById('tot'),curEl=document.getElementById('cur');
+  var prevBtn=document.getElementById('prev'),nextBtn=document.getElementById('next');
+  var bar=document.querySelector('.progress-bar');
+  var isMobile=window.matchMedia('(max-width:767px)').matches;
+  function pad(n){return n<10?'0'+n:''+n}
+  function show(n){
+    n=Math.max(0,Math.min(n,total-1));
+    if(!isMobile){slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('prev',i<n)})}
+    current=n;update();
+    if(!isMobile){try{history.replaceState(null,'','#'+(n+1))}catch(e){}}
+  }
+  function update(){
+    if(curEl)curEl.textContent=pad(current+1);
+    if(bar)bar.style.width=((current+1)/total*100)+'%';
+    if(prevBtn)prevBtn.disabled=current===0;
+    if(nextBtn)nextBtn.disabled=current===total-1;
+  }
+  function next(){if(isMobile){var nxt=slides[Math.min(current+1,total-1)];if(nxt)nxt.scrollIntoView({behavior:'smooth',block:'start'})}else show(current+1)}
+  function prev(){if(isMobile){var prv=slides[Math.max(current-1,0)];if(prv)prv.scrollIntoView({behavior:'smooth',block:'start'})}else show(current-1)}
+  if(totEl)totEl.textContent=pad(total);
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();prev()}
+    else if(e.key==='Home'){e.preventDefault();isMobile?slides[0].scrollIntoView({behavior:'smooth'}):show(0)}
+    else if(e.key==='End'){e.preventDefault();isMobile?slides[total-1].scrollIntoView({behavior:'smooth'}):show(total-1)}
+    else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}else{document.exitFullscreen&&document.exitFullscreen()}}
+  });
+  var tsx=0,tsy=0;
+  document.addEventListener('touchstart',function(e){if(isMobile)return;tsx=e.touches[0].clientX;tsy=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',function(e){if(isMobile)return;var dx=e.changedTouches[0].clientX-tsx,dy=e.changedTouches[0].clientY-tsy;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>60){dx<0?next():prev()}});
+  if(prevBtn)prevBtn.addEventListener('click',next.bind(null));
+  if(prevBtn)prevBtn.onclick=prev;
+  if(nextBtn)nextBtn.onclick=next;
+  if(isMobile){
+    var sc=function(){var s=window.scrollY+window.innerHeight/2,best=0,bestD=Infinity;slides.forEach(function(sl,i){var r=sl.getBoundingClientRect(),t=r.top+window.scrollY+r.height/2,d=Math.abs(t-s);if(d<bestD){bestD=d;best=i}});if(best!==current){current=best;update()}};
+    window.addEventListener('scroll',sc,{passive:true});
+  }
+  var h=parseInt((location.hash||'').replace('#',''),10);
+  if(!isMobile){if(h>0&&h<=total)show(h-1);else show(0)}else{update()}
+  window.addEventListener('resize',function(){var m=window.matchMedia('(max-width:767px)').matches;if(m!==isMobile)location.reload()});
+})();
+</script>
+</body>
+</html>
